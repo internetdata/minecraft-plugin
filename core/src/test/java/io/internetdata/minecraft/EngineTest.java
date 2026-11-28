@@ -122,8 +122,25 @@ class EngineTest {
     }
 
     @Test
+    void aSpentKeylessDayLetsPlayersInAndTellsStaffOnceToSignIn() throws Exception {
+        api.route("/" + TOR_IP, request -> new StubApi.Answer(429, "{\"error\":\"lookups without an API key are "
+                + "used up for today; a free key answers on: https://app.internetdata.io/auth/signup\"}", 0));
+        enable();
+        for (int i = 0; i < 3; i++) {
+            assertFalse(engine.login("Steve", UUID.randomUUID(), InetAddress.getByName(TOR_IP)).isBlocked());
+        }
+        assertEquals(1, platform.notified.stream()
+                .filter(n -> n.contains("without an API key are used up for today") && n.contains("/inetd login"))
+                .count(), platform.notified.toString());
+        assertEquals(3, engine.failed.get());
+        assertEquals(3, api.count("/" + TOR_IP));
+    }
+
+    @Test
     void aSpentAllowanceLetsPlayersInAndTellsStaffOnce() throws Exception {
+        api.answer("/api/v1/entitlement", ENTITLEMENT);
         api.route("/" + TOR_IP, request -> new StubApi.Answer(429, "{\"error\":\"quota exceeded\"}", 0));
+        config("api-key: \"id_test_0123456789abcdef\"\n");
         enable();
         for (int i = 0; i < 3; i++) {
             assertFalse(engine.login("Steve", UUID.randomUUID(), InetAddress.getByName(TOR_IP)).isBlocked());

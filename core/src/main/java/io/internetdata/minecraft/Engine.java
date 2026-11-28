@@ -384,8 +384,12 @@ public final class Engine {
         String outcome = current.settings().failClosed ? "players are refused" : "players are let in unchecked";
         if (kind == ErrorKind.QUOTA_EXCEEDED) {
             if (spentTold.asMap().putIfAbsent(kind, Boolean.TRUE) == null) {
-                String message = "Your lookup allowance is spent, so " + outcome
-                        + " until it renews. /inetd status says when.";
+                // Without a key this is the server's address spending its day, which renews at midnight UTC.
+                String message = current.apiKey() == null
+                        ? "Lookups without an API key are used up for today, so " + outcome + " until midnight "
+                                + "UTC. Run /inetd login to sign in to a free account and keep checking."
+                        : "Your lookup allowance is spent, so " + outcome
+                                + " until it renews. /inetd status says when.";
                 platform.warn(message);
                 alerts.notice(Text.colorize("&c" + message));
             }
