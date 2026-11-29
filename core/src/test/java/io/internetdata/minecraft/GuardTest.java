@@ -154,28 +154,31 @@ class GuardTest {
     @Test
     void aFreeKeyPastTheDaysFullAnswersIsAnsweredWithoutHostingAndSaysWhatItLacks() throws Exception {
         api.answer("/" + HOSTING_IP,
-                Answers.trial(Answers.keylessAt(HOSTING_IP, Answers.LOCATION_AT, Answers.ASN_M247), true));
+                Answers.capped(Answers.keylessAt(HOSTING_IP, Answers.LOCATION_AT, Answers.ASN_M247)));
         Verdict verdict = check(guard("api-key: \"id_test_0123456789abcdef\"\nchecks: {hosting: block}", ""),
                 HOSTING_IP);
         assertEquals(Action.ALLOW, verdict.action());
         assertTrue(warnings.stream().anyMatch(w -> w.startsWith("checks.hosting is block")
-                && w.contains("your key's answer doesn't carry it") && w.contains("a free key's full answers")),
+                && w.contains("your key's answer doesn't carry it")
+                && w.contains("lookups with every field are used up")),
                 warnings.toString());
         assertTrue(warnings.stream().anyMatch(w -> w.startsWith("checks.vpn is block")
-                && w.contains("a free key's full answers")), warnings.toString());
+                && w.contains("lookups with every field are used up")), warnings.toString());
+        assertTrue(warnings.stream().noneMatch(w -> w.contains("overage cap")), warnings.toString());
     }
 
     @Test
-    void aPaidKeyPastItsOverageCapSaysTheCapIsWhy() throws Exception {
+    void aPaidKeyPastItsOverageCapSaysItsLookupsAreUsedUp() throws Exception {
         api.answer("/" + HOSTING_IP,
                 Answers.capped(Answers.keylessAt(HOSTING_IP, Answers.LOCATION_AT, Answers.ASN_M247)));
         check(guard("api-key: \"id_test_0123456789abcdef\"\nchecks: {vpn: block}", ""), HOSTING_IP);
-        assertTrue(warnings.stream().anyMatch(w -> w.contains("reached the overage cap")), warnings.toString());
+        assertTrue(warnings.stream().anyMatch(w -> w.contains("lookups with every field are used up")
+                && w.contains("raised in Billing")), warnings.toString());
     }
 
     @Test
     void aFreeKeyWithinTheDaysFullAnswersIsAnsweredInFull() throws Exception {
-        api.answer("/" + HOSTING_IP, Answers.trial(Answers.paid(HOSTING_IP), false));
+        api.answer("/" + HOSTING_IP, Answers.uncapped(Answers.paid(HOSTING_IP)));
         Verdict verdict = check(guard("checks: {vpn: alert, hosting: block, proxy: block}", ""), HOSTING_IP);
         assertEquals(Action.BLOCK, verdict.action());
         assertEquals(List.of("hosting (M247)", "residential proxy (Bright Data)"), verdict.reasons());

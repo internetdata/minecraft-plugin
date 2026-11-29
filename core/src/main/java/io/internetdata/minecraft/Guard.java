@@ -81,8 +81,8 @@ final class Guard {
         }
         boolean capped = result.capReached().orElse(false);
         if (capped) {
-            warnOnce.accept("your organization has reached the overage cap it set, so lookups answer with the "
-                    + "free plan's checks until the billing period ends or the cap is raised in Billing.");
+            warnOnce.accept("your organization's lookups with every field are used up, so lookups answer with "
+                    + "the basics until they reset, or until the cap is raised in Billing on a paid plan.");
         }
         Tally tally = new Tally();
         for (Map.Entry<Check, Action> entry : settings.checks.entrySet()) {
@@ -93,7 +93,8 @@ final class Guard {
             }
             if (!check.served(result)) {
                 warnOnce.accept("checks." + check.key() + " is " + action.key() + ", but "
-                        + (capped ? "past the overage cap it isn't answered" : needs()) + ", so it never matches.");
+                        + (capped ? "your key's answer doesn't carry it while your organization's lookups with every "
+                                + "field are used up" : needs()) + ", so it never matches.");
                 continue;
             }
             check.match(result).ifPresent(reason -> tally.add(action, reason, false));

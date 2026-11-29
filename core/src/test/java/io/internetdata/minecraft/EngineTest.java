@@ -242,7 +242,7 @@ class EngineTest {
     void aSavedKeyKeepsEveryOtherLineAndIsUsedAtOnce() throws Exception {
         String ip = "146.70.116.130";
         api.answer("/api/v1/entitlement", ENTITLEMENT);
-        api.answer("/" + ip, Answers.trial(Answers.paid(ip), false));
+        api.answer("/" + ip, Answers.uncapped(Answers.paid(ip)));
         enable();
         String before = Files.readString(dir.resolve("config.yml"));
         assertTrue(engine.saveApiKey("id_test_0123456789abcdef"));

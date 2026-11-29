@@ -56,14 +56,14 @@ final class Answers {
         return keylessAt(ip, LOCATION_BR, ASN_ISP, flags);
     }
 
-    /** A paid key past its organization's overage cap: the basics. */
+    /** A key past its organization's lookups with every field, a free key's day or a paid key's cap: the basics. */
     static String capped(String keyless) {
         return keyless.substring(0, keyless.length() - 1) + ",\"cap_reached\":true}";
     }
 
-    /** A key on the free plan: the paid answer on the day's first lookups, the basics after. */
-    static String trial(String keylessOrPaid, boolean expired) {
-        return keylessOrPaid.substring(0, keylessOrPaid.length() - 1) + ",\"trial_expired\":" + expired + "}";
+    /** A key within its organization's lookups with every field: the paid answer. */
+    static String uncapped(String paid) {
+        return paid.substring(0, paid.length() - 1) + ",\"cap_reached\":false}";
     }
 
     /** A paid plan: every member, here a Mullvad exit in an M247 range also seen in a residential pool. */
