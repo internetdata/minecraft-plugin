@@ -3,6 +3,7 @@ package io.internetdata.minecraft;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 
+import io.internetdata.CappedAnswerException;
 import io.internetdata.ErrorKind;
 import io.internetdata.InternetData;
 import io.internetdata.InternetDataException;
@@ -384,13 +385,18 @@ public final class Engine {
         String outcome = current.settings().failClosed ? "players are refused" : "players are let in unchecked";
         if (kind == ErrorKind.QUOTA_EXCEEDED) {
             if (spentTold.asMap().putIfAbsent(kind, Boolean.TRUE) == null) {
-                // Without a key this is the server's address spending its day, which renews at midnight UTC.
+                // Without a key this is the server's address spending its day, which renews at midnight UTC. With
+                // one, the API still answers with the basics, which the SDK raises rather than let a server run on
+                // without the checks it was set up for.
                 String message = current.apiKey() == null
                         ? "Lookups without an API key are used up for today, so " + outcome + " until midnight "
                                 + "UTC. Run /inetd login to sign in to a free account and keep checking."
+                        : error instanceof CappedAnswerException
+                        ? "Your organization's lookups with every field are used up, so " + outcome + " until they "
+                                + "reset, or until the cap is raised in Billing on a paid plan. /inetd status says when."
                         : "Your lookup allowance is spent, so " + outcome
                                 + " until it renews. /inetd status says when.";
-                platform.warn(message);
+                platform.error(message);
                 alerts.notice(Text.colorize("&c" + message));
             }
             return;

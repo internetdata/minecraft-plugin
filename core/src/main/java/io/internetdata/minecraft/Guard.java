@@ -79,11 +79,6 @@ final class Guard {
             }
             return new Verdict(Action.ALLOW, List.of(), false, Optional.of(result), Optional.empty());
         }
-        boolean capped = result.capReached().orElse(false);
-        if (capped) {
-            warnOnce.accept("your organization's lookups with every field are used up, so lookups answer with "
-                    + "the basics until they reset, or until the cap is raised in Billing on a paid plan.");
-        }
         Tally tally = new Tally();
         for (Map.Entry<Check, Action> entry : settings.checks.entrySet()) {
             Check check = entry.getKey();
@@ -92,9 +87,8 @@ final class Guard {
                 continue;
             }
             if (!check.served(result)) {
-                warnOnce.accept("checks." + check.key() + " is " + action.key() + ", but "
-                        + (capped ? "your key's answer doesn't carry it while your organization's lookups with every "
-                                + "field are used up" : needs()) + ", so it never matches.");
+                warnOnce.accept("checks." + check.key() + " is " + action.key() + ", but " + needs()
+                        + ", so it never matches.");
                 continue;
             }
             check.match(result).ifPresent(reason -> tally.add(action, reason, false));

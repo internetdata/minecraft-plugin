@@ -1,5 +1,6 @@
 package io.internetdata.minecraft;
 
+import io.internetdata.ErrorKind;
 import io.internetdata.InternetData;
 
 import org.junit.jupiter.api.AfterEach;
@@ -152,28 +153,15 @@ class GuardTest {
     }
 
     @Test
-    void aFreeKeyPastTheDaysFullAnswersIsAnsweredWithoutHostingAndSaysWhatItLacks() throws Exception {
-        api.answer("/" + HOSTING_IP,
-                Answers.capped(Answers.keylessAt(HOSTING_IP, Answers.LOCATION_AT, Answers.ASN_M247)));
-        Verdict verdict = check(guard("api-key: \"id_test_0123456789abcdef\"\nchecks: {hosting: block}", ""),
-                HOSTING_IP);
-        assertEquals(Action.ALLOW, verdict.action());
-        assertTrue(warnings.stream().anyMatch(w -> w.startsWith("checks.hosting is block")
-                && w.contains("your key's answer doesn't carry it")
-                && w.contains("lookups with every field are used up")),
-                warnings.toString());
-        assertTrue(warnings.stream().anyMatch(w -> w.startsWith("checks.vpn is block")
-                && w.contains("lookups with every field are used up")), warnings.toString());
-        assertTrue(warnings.stream().noneMatch(w -> w.contains("overage cap")), warnings.toString());
-    }
-
-    @Test
-    void aPaidKeyPastItsOverageCapSaysItsLookupsAreUsedUp() throws Exception {
-        api.answer("/" + HOSTING_IP,
-                Answers.capped(Answers.keylessAt(HOSTING_IP, Answers.LOCATION_AT, Answers.ASN_M247)));
-        check(guard("api-key: \"id_test_0123456789abcdef\"\nchecks: {vpn: block}", ""), HOSTING_IP);
-        assertTrue(warnings.stream().anyMatch(w -> w.contains("lookups with every field are used up")
-                && w.contains("raised in Billing")), warnings.toString());
+    void aKeyPastItsLookupsWithEveryFieldFailsAsAFailedLookupDoes() throws Exception {
+        api.answer("/" + TOR_IP, Answers.capped(Answers.keyless(TOR_IP, "tor")));
+        Verdict open = check(guard("api-key: \"id_test_0123456789abcdef\"", ""), TOR_IP);
+        assertEquals(Action.ALLOW, open.action());
+        assertEquals(ErrorKind.QUOTA_EXCEEDED, open.error().orElseThrow().kind());
+        assertTrue(open.result().isEmpty());
+        Verdict closed = check(guard("api-key: \"id_test_0123456789abcdef\"\nfail-closed: true", ""), TOR_IP);
+        assertEquals(Action.BLOCK, closed.action());
+        assertEquals(List.of("lookup failed"), closed.reasons());
     }
 
     @Test

@@ -151,6 +151,22 @@ class EngineTest {
     }
 
     @Test
+    void aCappedAnswerLetsPlayersInAndSaysSoOnceAtErrorLevel() throws Exception {
+        api.answer("/api/v1/entitlement", ENTITLEMENT);
+        api.answer("/" + TOR_IP, Answers.capped(Answers.keyless(TOR_IP, "tor")));
+        config("api-key: \"id_test_0123456789abcdef\"\n");
+        enable();
+        for (int i = 0; i < 3; i++) {
+            assertFalse(engine.login("Steve", UUID.randomUUID(), InetAddress.getByName(TOR_IP)).isBlocked());
+        }
+        assertEquals(1, platform.errors.stream().filter(e -> e.contains("lookups with every field are used up")
+                && e.contains("let in unchecked")).count(), platform.errors.toString());
+        assertEquals(1, platform.notified.stream().filter(n -> n.contains("lookups with every field are used up"))
+                .count(), platform.notified.toString());
+        assertEquals(3, engine.failed.get());
+    }
+
+    @Test
     void aReloadReadsTheFilesAgainAndKeepsTheCacheWhenTheKeyIsTheSame() throws Exception {
         api.answer("/" + TOR_IP, Answers.keyless(TOR_IP, "tor"));
         enable();
@@ -200,12 +216,12 @@ class EngineTest {
 
     // Past them come the basics, the members an answer with no key carries.
     @Test
-    void aFreeKeyPastTodaysLookupsWithEveryFieldGoesOnWithTheBasicsUntilTheReset() throws Exception {
+    void aFreeKeyPastTodaysLookupsWithEveryFieldSaysLoginsAreNotCheckedUntilTheReset() throws Exception {
         api.answer("/api/v1/entitlement", FREE_PLAN_ENTITLEMENT.replace("\"requests\":45", "\"requests\":100"));
         config("api-key: \"id_test_0123456789abcdef\"\n");
         enable();
         assertEquals("Signed in with id_t...cdef from config.yml: Free plan, today's lookups with every field are "
-                + "used, so lookups go on with Tor, relays, anycast and countries alone until 00:00 UTC.",
+                + "used, so logins aren't checked until 00:00 UTC.",
                 waitFor(platform.infos, "Signed in"));
     }
 

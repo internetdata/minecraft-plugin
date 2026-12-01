@@ -1,5 +1,6 @@
 package io.internetdata.minecraft;
 
+import io.internetdata.CappedAnswerException;
 import io.internetdata.InternetDataException;
 import io.internetdata.Result;
 import io.internetdata.model.Asn;
@@ -105,8 +106,13 @@ public final class Commands {
         engine.executor().execute(() -> {
             Engine.State state = engine.state();
             Result result;
+            CappedAnswerException.ForAddress capped = null;
             try {
                 result = engine.lookup(address);
+            } catch (CappedAnswerException.ForAddress e) {
+                // The basics are still in hand, so they're shown, but a login fails as any failed lookup does.
+                capped = e;
+                result = e.result();
             } catch (InternetDataException e) {
                 say(sender, "&cThe lookup failed: " + e.getMessage());
                 return;
@@ -117,11 +123,16 @@ public final class Commands {
                 say(sender, "&7A private address: nothing is looked up for it, and it's always let in.");
                 return;
             }
+            if (capped != null) {
+                say(sender, "&cYour organization's lookups with every field are used up, so this answer has the "
+                        + "basics, and logins aren't checked until they reset.");
+            }
             say(sender, anonymity(result));
             say(sender, network(result));
             say(sender, where(result));
             boolean exempt = state.bypass().covers(name, uuid, address);
-            Verdict verdict = state.guard().judge(result);
+            Verdict verdict = capped == null ? state.guard().judge(result)
+                    : Verdict.failed(capped, state.settings().failClosed);
             say(sender, "&7A login gets: " + outcome(verdict, exempt));
             if (state.settings().routes() && engine.platform().servers().isPresent() && !exempt
                     && !verdict.isBlocked()) {
@@ -228,7 +239,7 @@ public final class Commands {
      * plan named as the API names it, so a renamed plan, or the Data plan sold at several quotas, reads right
      * with no update. The free plan's usage counts the UTC day's lookups with every field, until its window
      * ends: {@code <plan> plan, <used> of <limit> lookups with every field today, resetting at <time> UTC},
-     * and once they are used, the basics until then. No figure is written here: each is the API's.
+     * and once they are used, that logins aren't checked until then. No figure is written here: each is the API's.
      */
     static String usage(Entitlement entitlement) {
         EntitlementPlan p = entitlement.getPlan();
@@ -239,8 +250,8 @@ public final class Commands {
             String reset = day.getWindowEnd() == null ? ""
                     : day.getWindowEnd().withOffsetSameInstant(ZoneOffset.UTC).format(CLOCK) + " UTC";
             if (day.getQuota() > 0 && day.getRequests() >= day.getQuota()) {
-                return plan + ", today's lookups with every field are used, so lookups go on with Tor, relays, "
-                        + "anycast and countries alone" + (reset.isEmpty() ? "" : " until " + reset);
+                return plan + ", today's lookups with every field are used, so logins aren't checked"
+                        + (reset.isEmpty() ? "" : " until " + reset);
             }
             return String.format(Locale.ROOT, "%s, %,d of %,d lookups with every field today", plan,
                     day.getRequests(), day.getQuota()) + (reset.isEmpty() ? "" : ", resetting at " + reset);
@@ -343,7 +354,7 @@ public final class Commands {
         return switch (verdict.action()) {
             case BLOCK -> "&crefused&7, for " + verdict.reason();
             case ALERT -> "&elet in, and staff alerted&7, for " + verdict.reason();
-            case ALLOW -> "&alet in";
+            case ALLOW -> verdict.error().isPresent() ? "&elet in unchecked&7, as the lookup failed" : "&alet in";
         };
     }
 

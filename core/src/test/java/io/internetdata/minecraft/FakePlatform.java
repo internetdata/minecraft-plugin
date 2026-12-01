@@ -13,6 +13,7 @@ final class FakePlatform implements Platform {
     private final Path dir;
     final List<String> infos = new CopyOnWriteArrayList<>();
     final List<String> warnings = new CopyOnWriteArrayList<>();
+    final List<String> errors = new CopyOnWriteArrayList<>();
     final List<String> notified = new CopyOnWriteArrayList<>();
     final Map<String, OnlinePlayer> online = new ConcurrentHashMap<>();
     // Empty for a server; a proxy's servers otherwise.
@@ -40,6 +41,11 @@ final class FakePlatform implements Platform {
     @Override
     public void warn(String message) {
         warnings.add(message);
+    }
+
+    @Override
+    public void error(String message) {
+        errors.add(message);
     }
 
     @Override

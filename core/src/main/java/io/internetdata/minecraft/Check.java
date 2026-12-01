@@ -96,17 +96,16 @@ public enum Check {
         }
     },
     CARRIER {
-        // On a paid plan or a free key's full answers. The SDK reads an absent flag as false, so the raw
-        // answer tells whether it carries it. The carrier's own name can be missing; the network
-        // announcing the address names it well enough then.
+        // On a paid plan or a free key's full answers, absent otherwise. The carrier's own name can be
+        // missing; the network announcing the address names it well enough then.
         @Override
         boolean served(Result result) {
-            return result.raw().getIsCarrier() != null;
+            return result.isCarrier().isPresent();
         }
 
         @Override
         Optional<String> match(Result result) {
-            if (!result.isCarrier()) {
+            if (!result.isCarrier().orElse(false)) {
                 return Optional.empty();
             }
             Optional<String> name = result.carrier().map(CarrierDetail::getName).filter(n -> !n.isBlank());
@@ -114,15 +113,15 @@ public enum Check {
         }
     },
     SATELLITE {
-        // On a paid plan or a free key's full answers, told apart as CARRIER's is.
+        // On a paid plan or a free key's full answers, as CARRIER's is.
         @Override
         boolean served(Result result) {
-            return result.raw().getIsSatellite() != null;
+            return result.isSatellite().isPresent();
         }
 
         @Override
         Optional<String> match(Result result) {
-            if (!result.isSatellite()) {
+            if (!result.isSatellite().orElse(false)) {
                 return Optional.empty();
             }
             Optional<String> name = result.satellite().map(Check::provider).filter(n -> !n.isBlank());

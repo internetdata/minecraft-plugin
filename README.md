@@ -109,7 +109,7 @@ Players and addresses that are never checked live in `bypass.txt`, beside `confi
 
 ## When a lookup fails
 
-If our API can't be reached or your allowance is spent, the player is let in, so an outage of ours never locks out your players. Set `fail-closed: true` to refuse them instead. A login waits at most 2.5 seconds for its lookup. On a proxy the lookup starts as the player connects and runs while they sign in, so a login rarely waits on it at all.
+If our API can't be reached or your lookups are used up, the player is let in, so an outage of ours never locks out your players. That includes a key past its organization's lookups with every field, a free key's for the day or a paid plan's cap: logins aren't checked until they reset, and the console logs it as an error. Set `fail-closed: true` to refuse them instead. A login waits at most 2.5 seconds for its lookup. On a proxy the lookup starts as the player connects and runs while they sign in, so a login rarely waits on it at all.
 
 ## What it sends
 
