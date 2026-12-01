@@ -2,6 +2,19 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.9 - 2026-12-01
+
+### Fixes
+
+- Take SDK 4.0.0: a capped lookup lets players in and logs an error ([`c9670b3`](https://github.com/internetdata/minecraft-plugin/commit/c9670b3ed55c80c7ec7796847cb2b0b32b9630d1))
+  - Once your organization's lookups with every field are used up, a free key's for the day or a paid plan's cap, a login is a failed lookup: the player is let in (refused under `fail-closed`), and the console logs it as an error, with staff told in chat, once an hour. `/inetd check` still shows the basics and says logins aren't checked until the lookups reset.
+- Say a key's lookups with every field are used up, naming no plan ([`449c460`](https://github.com/internetdata/minecraft-plugin/commit/449c460bb8905c1f2ce6e42483563ce464858846))
+  - A free server past its day of full answers was told it had reached an overage cap. It's now told its organization's lookups with every field are used up, until they reset or until the cap is raised in Billing on a paid plan.
+- A spent day without a key tells staff to sign in for a free key ([`af535bf`](https://github.com/internetdata/minecraft-plugin/commit/af535bf0c312e64ccda2be6358b0f42906921eb4))
+  - Without a key, staff are told lookups are used up until midnight UTC, and that `/inetd login` signs in to a free account to keep checking.
+- Count a free key's day of full lookups in /inetd status ([`e943454`](https://github.com/internetdata/minecraft-plugin/commit/e94345492d7ac3e899678ab349e6824fc9359ac0))
+  - `/inetd status` and the line printed once signed in count today's lookups with every field and say when they reset, rather than a trial that ends for good.
+
 ## 1.0.8 - 2026-11-28
 
 ### Fixes
