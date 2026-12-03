@@ -11,7 +11,7 @@ It checks each player's address as they join, refuses or flags to your staff the
 
 Download `InternetData-<version>.jar` from the [latest release](https://github.com/internetdata/minecraft-plugin/releases/latest) and put it in your server's `plugins` folder, then restart. On a network, install it on the proxy alone: Velocity or BungeeCord sees each player once, before any server behind it does.
 
-The plugin needs no account to try. Without one it checks countries, routing, Tor, privacy relays and anycast, for a daily allowance of lookups. VPNs, proxies, hosting networks, mobile networks and satellites need a paid plan or a free key's full answers, which a server gets on each day's first lookups by signing in to a free account. To sign in, run this from the console:
+The plugin needs no account to try. Without one it checks countries, routing, Tor, privacy relays and anycast, on your server's quota of lookups, and signed in to a free account it checks the same on your organization's quota. VPNs, proxies, hosting networks, mobile networks and satellites need a [paid plan](https://internetdata.io/pricing). To sign in, run this from the console:
 
 ```console
 /inetd login
@@ -27,16 +27,16 @@ It runs on Java 17 or newer: Paper, Spigot, Purpur, Folia and other Bukkit serve
 
 | Check | Matches | Needs | Default |
 |---|---|---|---|
-| `vpn` | Commercial VPN servers | a paid plan or a free key's full answers | `block` |
+| `vpn` | Commercial VPN servers | a paid plan | `block` |
 | `tor` | Tor relays | nothing | `block` |
-| `hosting` | Datacenters and cloud providers | a paid plan or a free key's full answers | `block` |
-| `proxy` | Residential, datacenter, mobile and public proxies | a paid plan or a free key's full answers | `block` |
+| `hosting` | Datacenters and cloud providers | a paid plan | `block` |
+| `proxy` | Residential, datacenter, mobile and public proxies | a paid plan | `block` |
 | `relay` | Privacy relays and company web gateways, like iCloud Private Relay | nothing | `alert` |
-| `carrier` | Mobile networks, whose addresses many players share | a paid plan or a free key's full answers | `alert` |
-| `satellite` | Satellite internet, like Starlink | a paid plan or a free key's full answers | `alert` |
+| `carrier` | Mobile networks, whose addresses many players share | a paid plan | `alert` |
+| `satellite` | Satellite internet, like Starlink | a paid plan | `alert` |
 | `anycast` | Anycast addresses, which many places announce at once | nothing | `alert` |
 
-A paid plan, or a free key's full answers, names the VPN, hosting or proxy provider in your messages. A privacy relay is judged by `relay` alone, even where it runs on a hosting network, so iCloud Private Relay and WARP users are flagged to staff rather than refused. A check your plan doesn't answer is skipped, and the console says so once. The [pricing page](https://internetdata.io/pricing) says what each plan answers.
+A paid plan names the VPN, hosting or proxy provider in your messages. A privacy relay is judged by `relay` alone, even where it runs on a hosting network, so iCloud Private Relay and WARP users are flagged to staff rather than refused. A check your plan doesn't answer is skipped, and the console says so once. The [pricing page](https://internetdata.io/pricing) says what each plan answers.
 
 Countries need no key. List the two-letter codes to refuse in `countries.block`, or the only ones to let in in `countries.allow`:
 
@@ -86,7 +86,7 @@ rules:
         provider: nordvpn
 ```
 
-The fields are those of a [lookup](https://docs.internetdata.io/api/lookup/lookupIp), under the same names. A field set to `false` is ignored, so a rule says what to act on, never what to let through. A rule naming a field your plan doesn't answer, like `vpn` without a paid plan or a free key's full answers, never matches, and the console says so once.
+The fields are those of a [lookup](https://docs.internetdata.io/api/lookup/lookupIp), under the same names. A field set to `false` is ignored, so a rule says what to act on, never what to let through. A rule naming a field your plan doesn't answer, like `vpn` without a paid plan, never matches, and the console says so once.
 
 ## Commands
 
@@ -109,7 +109,7 @@ Players and addresses that are never checked live in `bypass.txt`, beside `confi
 
 ## When a lookup fails
 
-If our API can't be reached or your lookups are used up, the player is let in, so an outage of ours never locks out your players. That includes a key past its organization's lookups with every field, a free key's for the day or a paid plan's cap: logins aren't checked until they reset, and the console logs it as an error. Set `fail-closed: true` to refuse them instead. A login waits at most 2.5 seconds for its lookup. On a proxy the lookup starts as the player connects and runs while they sign in, so a login rarely waits on it at all.
+If our API can't be reached or your lookups are used up, the player is let in, so an outage of ours never locks out your players. That includes a key past its organization's quota, or a paid plan's overage cap: logins aren't checked until it resets, and the console logs it as an error. Set `fail-closed: true` to refuse them instead. A login waits at most 2.5 seconds for its lookup. On a proxy the lookup starts as the player connects and runs while they sign in, so a login rarely waits on it at all.
 
 ## What it sends
 

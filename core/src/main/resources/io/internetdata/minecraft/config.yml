@@ -4,10 +4,9 @@
 # Guide: https://docs.internetdata.io/integrations/minecraft
 
 # Your API key. Run /inetd login to sign in and have it filled in for you, or paste one from
-# https://app.internetdata.io. Without a key, countries, routing, Tor, relays and anycast work for a
-# daily allowance of lookups; vpn, hosting, proxy, carrier and satellite need a paid plan or a free
-# key's full answers. Signed in, a server gets every check on each day's first lookups, then those
-# that work without a key until the next day; a paid plan answers them all on every login.
+# https://app.internetdata.io. Without a key, countries, routing, Tor, relays and anycast work on this
+# server's quota of lookups, and with a free key on your organization's; vpn, hosting, proxy, carrier
+# and satellite need a paid plan.
 api-key: ""
 
 # What happens when a joining player's address is one of these:
@@ -15,23 +14,20 @@ api-key: ""
 #   alert   let them in, and tell staff who hold internetdata.alerts
 #   allow   do nothing
 checks:
-  # Commercial VPN servers. Needs a paid plan, or a free key's full answers.
+  # Commercial VPN servers. Needs a paid plan.
   vpn: block
   # Tor relays.
   tor: block
-  # Datacenters and cloud providers, where bots and self-hosted VPNs run. Needs a paid plan, or a
-  # free key's full answers.
+  # Datacenters and cloud providers, where bots and self-hosted VPNs run. Needs a paid plan.
   hosting: block
-  # Residential, datacenter, mobile and public proxies. Needs a paid plan, or a free key's full
-  # answers.
+  # Residential, datacenter, mobile and public proxies. Needs a paid plan.
   proxy: block
   # Privacy relays and company web gateways, like iCloud Private Relay.
   relay: alert
   # Mobile networks, whose addresses many players share and swap, so a ban on one misses. Needs a
-  # paid plan, or a free key's full answers.
+  # paid plan.
   carrier: alert
-  # Satellite internet, like Starlink, whose addresses are shared too. Needs a paid plan, or a free
-  # key's full answers.
+  # Satellite internet, like Starlink, whose addresses are shared too. Needs a paid plan.
   satellite: alert
   # Anycast addresses, which many places announce at once, so no one player's home is behind one.
   anycast: alert
@@ -87,7 +83,7 @@ messages:
   alert: "&8[&3InternetData&8] &f{player} &7joined from &f{ip} &7({country}): &e{reason}"
   blocked: "&8[&3InternetData&8] &7Refused &f{player} &7from &f{ip} &7({country}): &c{reason}"
 
-# When a lookup fails, because our API can't be reached or your allowance is spent: false lets the
+# When a lookup fails, because our API can't be reached or your quota is spent: false lets the
 # player in, so an outage of ours never locks out your players; true refuses them.
 fail-closed: false
 

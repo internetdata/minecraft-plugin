@@ -210,8 +210,8 @@ EOF
     expect_count "$dir/stub.log" "/8.8.4.4" 0 "a bypassed address is never looked up" || ok=1
     expect_count "$dir/stub.log" "/10.1.2.3" 0 "a private address is never looked up" || ok=1
     expect_count "$dir/stub.log" "/api/v1/entitlement" 0 "with no key, no plan is asked for" || ok=1
-    if grep -q "checks.hosting is block, but it needs a paid plan or a free key" "$dir/console.log"; then
-        echo "  ok   the console says hosting needs a paid plan or a free key's full answers"
+    if grep -q "checks.hosting is block, but it needs a paid plan" "$dir/console.log"; then
+        echo "  ok   the console says hosting needs a paid plan"
     else
         echo "  FAIL the console never warned that hosting isn't answered with no key"
         ok=1

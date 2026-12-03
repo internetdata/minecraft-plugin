@@ -13,7 +13,7 @@ import java.util.Optional;
  * The kinds of address config.yml's checks act on.
  *
  * <p>Tor, relays and anycast are on every answer, with a key or without one. VPNs, proxies, hosting,
- * mobile networks and satellites are a paid plan's, or a free key's full answers: the SDK answers
+ * mobile networks and satellites are a paid plan's: the SDK answers
  * those as an empty Optional, or reads them as false, when the answer leaves them out, and
  * {@link #served} says so, so a check that never could match is reported once rather than silently
  * never firing.
@@ -96,7 +96,7 @@ public enum Check {
         }
     },
     CARRIER {
-        // On a paid plan or a free key's full answers, absent otherwise. The carrier's own name can be
+        // On a paid plan, absent otherwise. The carrier's own name can be
         // missing; the network announcing the address names it well enough then.
         @Override
         boolean served(Result result) {
@@ -113,7 +113,7 @@ public enum Check {
         }
     },
     SATELLITE {
-        // On a paid plan or a free key's full answers, as CARRIER's is.
+        // On a paid plan, as CARRIER's is.
         @Override
         boolean served(Result result) {
             return result.isSatellite().isPresent();

@@ -89,8 +89,8 @@ class GuardTest {
         Verdict verdict = check(guard("checks: {vpn: allow, proxy: allow, hosting: alert, carrier: allow, "
                 + "satellite: allow}", ""), HOSTING_IP);
         assertEquals(Action.ALLOW, verdict.action());
-        assertEquals(List.of("checks.hosting is alert, but it needs a paid plan or a free key's full answers "
-                + "(run /inetd login to get a key), so it never matches."), warnings);
+        assertEquals(List.of("checks.hosting is alert, but it needs a paid plan "
+                + "(run /inetd login to sign in), so it never matches."), warnings);
     }
 
     @Test
@@ -132,7 +132,7 @@ class GuardTest {
         assertEquals(Action.ALERT, verdict.action());
         assertEquals(List.of("privacy relay (iCloud Private Relay)", "anycast (SpaceX Services, Inc.)"),
                 verdict.reasons());
-        String needs = " but it needs a paid plan or a free key's full answers (run /inetd login to get a key), "
+        String needs = " but it needs a paid plan (run /inetd login to sign in), "
                 + "so it never matches.";
         assertEquals(List.of("checks.hosting is block," + needs, "checks.carrier is alert," + needs,
                 "checks.satellite is alert," + needs), warnings);

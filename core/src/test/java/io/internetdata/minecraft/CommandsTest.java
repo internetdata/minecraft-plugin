@@ -103,12 +103,12 @@ class CommandsTest {
     }
 
     @Test
-    void checkPastTheLookupsWithEveryFieldShowsTheBasicsAndThatLoginsGoUnchecked() throws Exception {
+    void checkPastTheQuotaShowsTheBasicsAndThatLoginsGoUnchecked() throws Exception {
         api.answer("/185.220.101.1", Answers.capped(Answers.keyless("185.220.101.1", "tor")));
         run("check", "185.220.101.1");
         waitForLines(6);
-        assertEquals("Your organization's lookups with every field are used up, so this answer has the basics, "
-                + "and logins aren't checked until they reset.", said.get(1));
+        assertEquals("Your organization's quota is used up, so this answer has the basics, and logins aren't "
+                + "checked until it resets.", said.get(1));
         assertEquals("A login gets: let in unchecked, as the lookup failed", said.get(5));
     }
 

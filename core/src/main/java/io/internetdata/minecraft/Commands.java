@@ -7,7 +7,6 @@ import io.internetdata.model.Asn;
 import io.internetdata.model.CarrierDetail;
 import io.internetdata.model.Entitlement;
 import io.internetdata.model.EntitlementPlan;
-import io.internetdata.model.EntitlementUsage;
 import io.internetdata.model.Location;
 import io.internetdata.model.ProxyDetail;
 import io.internetdata.model.SatelliteDetail;
@@ -16,7 +15,6 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -124,8 +122,8 @@ public final class Commands {
                 return;
             }
             if (capped != null) {
-                say(sender, "&cYour organization's lookups with every field are used up, so this answer has the "
-                        + "basics, and logins aren't checked until they reset.");
+                say(sender, "&cYour organization's quota is used up, so this answer has the basics, and logins "
+                        + "aren't checked until it resets.");
             }
             say(sender, anonymity(result));
             say(sender, network(result));
@@ -230,32 +228,14 @@ public final class Commands {
         }
     }
 
-    /** The plan an organization with no subscription is on. */
-    static final String FREE_PLAN = "free";
-    private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT);
-
     /**
      * A plan and what is left of it, {@code <plan> plan, <used> of <quota> lookups used, renewing <date>}, the
      * plan named as the API names it, so a renamed plan, or the Data plan sold at several quotas, reads right
-     * with no update. The free plan's usage counts the UTC day's lookups with every field, until its window
-     * ends: {@code <plan> plan, <used> of <limit> lookups with every field today, resetting at <time> UTC},
-     * and once they are used, that logins aren't checked until then. No figure is written here: each is the API's.
+     * with no update. The free plan's quota reads as a paid plan's. No figure is written here: each is the API's.
      */
     static String usage(Entitlement entitlement) {
         EntitlementPlan p = entitlement.getPlan();
-        String key = p == null ? null : p.getKey();
         String plan = (p == null || p.getName() == null || p.getName().isBlank() ? "your" : p.getName()) + " plan";
-        EntitlementUsage day = entitlement.getUsage();
-        if (FREE_PLAN.equals(key) && day != null && day.getRequests() != null && day.getQuota() != null) {
-            String reset = day.getWindowEnd() == null ? ""
-                    : day.getWindowEnd().withOffsetSameInstant(ZoneOffset.UTC).format(CLOCK) + " UTC";
-            if (day.getQuota() > 0 && day.getRequests() >= day.getQuota()) {
-                return plan + ", today's lookups with every field are used, so logins aren't checked"
-                        + (reset.isEmpty() ? "" : " until " + reset);
-            }
-            return String.format(Locale.ROOT, "%s, %,d of %,d lookups with every field today", plan,
-                    day.getRequests(), day.getQuota()) + (reset.isEmpty() ? "" : ", resetting at " + reset);
-        }
         StringBuilder out = new StringBuilder(plan);
         if (entitlement.getUsage() != null) {
             Long requests = entitlement.getUsage().getRequests();

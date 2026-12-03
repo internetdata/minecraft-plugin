@@ -25,12 +25,11 @@ class EngineTest {
             + "\"apikey\":{\"id\":\"10c2b437-3aa2-4a63-bd17-8e7c8c7f0def\",\"expires\":null,\"allowed_cidrs\":[]},"
             + "\"plan\":{\"key\":\"starter\",\"tier\":\"starter\",\"name\":\"Starter\"},\"usage\":{\"requests\":545,\"quota\":250000,"
             + "\"hard_limit\":null,\"window_start\":\"2026-11-01T00:00:00Z\",\"window_end\":\"2026-12-01T00:00:00Z\"}}";
-    // An organization on the free plan, as the API names it: its usage counts the UTC day's lookups with every
-    // field, to the next midnight.
+    // An organization on the free plan, as the API names it: its usage is a quota, as a paid plan's is.
     private static final String FREE_PLAN_ENTITLEMENT = "{\"org_id\":\"f32191d0-ef02-450e-a505-eb5814c35cab\","
             + "\"apikey\":{\"id\":\"10c2b437-3aa2-4a63-bd17-8e7c8c7f0def\",\"expires\":null,\"allowed_cidrs\":[]},"
             + "\"plan\":{\"key\":\"free\",\"tier\":\"free\",\"name\":\"Free\"},\"usage\":{\"requests\":45,\"quota\":100,"
-            + "\"hard_limit\":null,\"window_start\":\"2026-11-28T00:00:00Z\",\"window_end\":\"2026-11-29T00:00:00Z\"}}";
+            + "\"hard_limit\":100,\"window_start\":\"2026-12-03T00:00:00Z\",\"window_end\":\"2027-01-03T00:00:00Z\"}}";
     private static final String ROUTING = """
             routing:
               continents: {EU: lobby-eu, SA: lobby-sa}
@@ -130,14 +129,14 @@ class EngineTest {
             assertFalse(engine.login("Steve", UUID.randomUUID(), InetAddress.getByName(TOR_IP)).isBlocked());
         }
         assertEquals(1, platform.notified.stream()
-                .filter(n -> n.contains("without an API key are used up for today") && n.contains("/inetd login"))
+                .filter(n -> n.contains("without an API key are used up") && n.contains("/inetd login"))
                 .count(), platform.notified.toString());
         assertEquals(3, engine.failed.get());
         assertEquals(3, api.count("/" + TOR_IP));
     }
 
     @Test
-    void aSpentAllowanceLetsPlayersInAndTellsStaffOnce() throws Exception {
+    void aSpentQuotaLetsPlayersInAndTellsStaffOnce() throws Exception {
         api.answer("/api/v1/entitlement", ENTITLEMENT);
         api.route("/" + TOR_IP, request -> new StubApi.Answer(429, "{\"error\":\"quota exceeded\"}", 0));
         config("api-key: \"id_test_0123456789abcdef\"\n");
@@ -145,7 +144,7 @@ class EngineTest {
         for (int i = 0; i < 3; i++) {
             assertFalse(engine.login("Steve", UUID.randomUUID(), InetAddress.getByName(TOR_IP)).isBlocked());
         }
-        assertEquals(1, platform.notified.stream().filter(n -> n.contains("allowance is spent")).count(),
+        assertEquals(1, platform.notified.stream().filter(n -> n.contains("quota is spent")).count(),
                 platform.notified.toString());
         assertEquals(3, engine.failed.get());
     }
@@ -159,9 +158,9 @@ class EngineTest {
         for (int i = 0; i < 3; i++) {
             assertFalse(engine.login("Steve", UUID.randomUUID(), InetAddress.getByName(TOR_IP)).isBlocked());
         }
-        assertEquals(1, platform.errors.stream().filter(e -> e.contains("lookups with every field are used up")
+        assertEquals(1, platform.errors.stream().filter(e -> e.contains("quota is used up")
                 && e.contains("let in unchecked")).count(), platform.errors.toString());
-        assertEquals(1, platform.notified.stream().filter(n -> n.contains("lookups with every field are used up"))
+        assertEquals(1, platform.notified.stream().filter(n -> n.contains("quota is used up"))
                 .count(), platform.notified.toString());
         assertEquals(3, engine.failed.get());
     }
@@ -206,23 +205,12 @@ class EngineTest {
     }
 
     @Test
-    void aKeyOnNoPaidPlanIsNamedAsTheApiNamesItAndCountsTodaysLookupsWithEveryField() throws Exception {
+    void aKeyOnTheFreePlanIsNamedAsTheApiNamesItAndReadsItsQuotaAsAPaidKeyDoes() throws Exception {
         api.answer("/api/v1/entitlement", FREE_PLAN_ENTITLEMENT);
         config("api-key: \"id_test_0123456789abcdef\"\n");
         enable();
-        assertEquals("Signed in with id_t...cdef from config.yml: Free plan, 45 of 100 lookups with every field "
-                + "today, resetting at 00:00 UTC.", waitFor(platform.infos, "Signed in"));
-    }
-
-    // Past them come the basics, the members an answer with no key carries.
-    @Test
-    void aFreeKeyPastTodaysLookupsWithEveryFieldSaysLoginsAreNotCheckedUntilTheReset() throws Exception {
-        api.answer("/api/v1/entitlement", FREE_PLAN_ENTITLEMENT.replace("\"requests\":45", "\"requests\":100"));
-        config("api-key: \"id_test_0123456789abcdef\"\n");
-        enable();
-        assertEquals("Signed in with id_t...cdef from config.yml: Free plan, today's lookups with every field are "
-                + "used, so logins aren't checked until 00:00 UTC.",
-                waitFor(platform.infos, "Signed in"));
+        assertEquals("Signed in with id_t...cdef from config.yml: Free plan, 45 of 100 lookups used, "
+                + "renewing 2027-01-03.", waitFor(platform.infos, "Signed in"));
     }
 
     @Test

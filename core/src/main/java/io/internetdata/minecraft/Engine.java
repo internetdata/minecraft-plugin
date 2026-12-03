@@ -333,13 +333,12 @@ public final class Engine {
                 + Runtime.version().feature() + ")";
     }
 
-    // Says on start, and when the key changes, whether the key works and how much of its allowance is
+    // Says on start, and when the key changes, whether the key works and how much of its quota is
     // left, so a wrong key is found before the first player is let in unchecked.
     private void checkKey(State current) {
         if (current.apiKey() == null) {
             platform.info("No API key, so VPNs, proxies, hosting networks, mobile networks and satellites "
-                    + "aren't checked. Run /inetd login to sign in and try them; a paid plan checks them on "
-                    + "every login.");
+                    + "aren't checked: they need a paid plan. Run /inetd login to sign in.");
             return;
         }
         executor.execute(() -> {
@@ -389,12 +388,12 @@ public final class Engine {
                 // one, the API still answers with the basics, which the SDK raises rather than let a server run on
                 // without the checks it was set up for.
                 String message = current.apiKey() == null
-                        ? "Lookups without an API key are used up for today, so " + outcome + " until midnight "
-                                + "UTC. Run /inetd login to sign in to a free account and keep checking."
+                        ? "Lookups without an API key are used up, so " + outcome + " until their quota "
+                                + "resets. Run /inetd login to sign in to a free account and keep checking."
                         : error instanceof CappedAnswerException
-                        ? "Your organization's lookups with every field are used up, so " + outcome + " until they "
-                                + "reset, or until the cap is raised in Billing on a paid plan. /inetd status says when."
-                        : "Your lookup allowance is spent, so " + outcome
+                        ? "Your organization's quota is used up, so " + outcome + " until it resets, or on a "
+                                + "paid plan until the overage cap is raised in Billing. /inetd status says when."
+                        : "Your lookup quota is spent, so " + outcome
                                 + " until it renews. /inetd status says when.";
                 platform.error(message);
                 alerts.notice(Text.colorize("&c" + message));
