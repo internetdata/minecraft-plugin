@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.10 - 2026-12-03
+
+### Fixes
+
+- A free key checks the basics on its quota, and a paid plan the rest ([`a208e25`](https://github.com/internetdata/minecraft-plugin/commit/a208e258884b57cba62b727bea8fbb07241fc11e))
+  - Signing in to a free account checks countries, routing, Tor, privacy relays and anycast on your organization's quota, as a server with no key does on its own. VPNs, proxies, hosting networks, mobile networks and satellites need a paid plan. `/inetd status` reads the free plan's quota as it reads a paid plan's.
+
 ## 1.0.9 - 2026-12-01
 
 ### Fixes
