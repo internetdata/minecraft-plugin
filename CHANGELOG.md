@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.11 - 2026-12-06
+
+### Fixes
+
+- README and config.yml: a server with no key checks the basics, with no quota ([`94cac94`](https://github.com/internetdata/minecraft-plugin/commit/94cac9477b2be702b06697e355c0214c7a8b64c7))
+
 ## 1.0.10 - 2026-12-03
 
 ### Fixes
