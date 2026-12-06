@@ -4,9 +4,9 @@
 # Guide: https://docs.internetdata.io/integrations/minecraft
 
 # Your API key. Run /inetd login to sign in and have it filled in for you, or paste one from
-# https://app.internetdata.io. Without a key, countries, routing, Tor, relays and anycast work on this
-# server's quota of lookups, and with a free key on your organization's; vpn, hosting, proxy, carrier
-# and satellite need a paid plan.
+# https://app.internetdata.io. Without a key, countries, routing, Tor, relays and anycast work, and a
+# free key checks the same on your organization's quota; vpn, hosting, proxy, carrier and satellite
+# need a paid plan.
 api-key: ""
 
 # What happens when a joining player's address is one of these:
