@@ -9,7 +9,7 @@ It checks each player's address as they join, refuses or flags to your staff the
 
 ## Getting Started
 
-Download `InternetData-<version>.jar` from the [latest release](https://github.com/internetdata/minecraft-plugin/releases/latest) and put it in your server's `plugins` folder, then restart. On a network, install it on the proxy alone: Velocity or BungeeCord sees each player once, before any server behind it does.
+Download `InternetData-<version>.jar` from the [latest release](https://github.com/internetdata/minecraft-plugin/releases/latest), [Hangar](https://hangar.papermc.io/InternetData/InternetData) or [SpigotMC](https://www.spigotmc.org/resources/internetdata.141361/) and put it in your server's `plugins` folder, then restart. On a network, install it on the proxy alone: Velocity or BungeeCord sees each player once, before any server behind it does.
 
 The plugin needs no account to try. Without one it checks countries, routing, Tor, privacy relays and anycast, and signed in to a free account it checks the same on your organization's quota. VPNs, proxies, hosting networks, mobile networks and satellites need a [paid plan](https://internetdata.io/pricing). To sign in, run this from the console:
 
