@@ -1,9 +1,9 @@
-# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/) InternetData Minecraft Plugin
+# [<img src="https://s3.internetdata.io/internetdata-public/brand/mark.svg" alt="InternetData" height="28"/>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin) InternetData Minecraft Plugin
 
 [![version](https://img.shields.io/github/v/release/internetdata/minecraft-plugin)](CHANGELOG.md)
 [![license](https://img.shields.io/github/license/internetdata/minecraft-plugin)](LICENSE)
 
-The official [InternetData](https://internetdata.io) plugin for Minecraft servers.
+The official [InternetData](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin) plugin for Minecraft servers.
 
 It checks each player's address as they join, refuses or flags to your staff the ones from the countries and networks you choose, and on a Velocity or BungeeCord network sends each player to the server you set for where they are. One jar runs on Paper, Spigot, Folia, Velocity and BungeeCord.
 
@@ -11,7 +11,7 @@ It checks each player's address as they join, refuses or flags to your staff the
 
 Download `InternetData-<version>.jar` from the [latest release](https://github.com/internetdata/minecraft-plugin/releases/latest) or [SpigotMC](https://www.spigotmc.org/resources/internetdata.141361/) and put it in your server's `plugins` folder, then restart. On a network, install it on the proxy alone: Velocity or BungeeCord sees each player once, before any server behind it does.
 
-The plugin needs no account to try. Without one it checks countries, routing, Tor, privacy relays and anycast, and signed in to a free account it checks the same on your organization's quota. VPNs, proxies, hosting networks, mobile networks and satellites need a [paid plan](https://internetdata.io/pricing). To sign in, run this from the console:
+The plugin needs no account to try. Without one it checks countries, routing, Tor, privacy relays and anycast, and signed in to a free account it checks the same on your organization's quota. VPNs, proxies, hosting networks, mobile networks and satellites need a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin). To sign in, run this from the console:
 
 ```console
 /inetd login
@@ -36,7 +36,7 @@ It runs on Java 17 or newer: Paper, Spigot, Purpur, Folia and other Bukkit serve
 | `satellite` | Satellite internet, like Starlink | a paid plan | `alert` |
 | `anycast` | Anycast addresses, which many places announce at once | nothing | `alert` |
 
-A paid plan names the VPN, hosting or proxy provider in your messages. A privacy relay is judged by `relay` alone, even where it runs on a hosting network, so iCloud Private Relay and WARP users are flagged to staff rather than refused. A check your plan doesn't answer is skipped, and the console says so once. The [pricing page](https://internetdata.io/pricing) says what each plan answers.
+A paid plan names the VPN, hosting or proxy provider in your messages. A privacy relay is judged by `relay` alone, even where it runs on a hosting network, so iCloud Private Relay and WARP users are flagged to staff rather than refused. A check your plan doesn't answer is skipped, and the console says so once. The [pricing page](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin) says what each plan answers.
 
 Countries need no key. List the two-letter codes to refuse in `countries.block`, or the only ones to let in in `countries.allow`:
 
@@ -86,7 +86,7 @@ rules:
         provider: nordvpn
 ```
 
-The fields are those of a [lookup](https://docs.internetdata.io/api/lookup/lookupIp), under the same names. A field set to `false` is ignored, so a rule says what to act on, never what to let through. A rule naming a field your plan doesn't answer, like `vpn` without a paid plan, never matches, and the console says so once.
+The fields are those of a [lookup](https://docs.internetdata.io/api/lookup/lookupIp?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin), under the same names. A field set to `false` is ignored, so a rule says what to act on, never what to let through. A rule naming a field your plan doesn't answer, like `vpn` without a paid plan, never matches, and the console says so once.
 
 ## Commands
 
@@ -113,7 +113,7 @@ If our API can't be reached or your lookups are used up, the player is let in, s
 
 ## What it sends
 
-For each player who joins, the plugin sends their address to `api.internetdata.io` and nothing else about them: no name, no UUID. Each answer is kept in memory for `cache-minutes`, an hour by default, so a player who rejoins costs no second lookup, and players joining together from one address share one. Requests name the plugin, its version and the server software in their `User-Agent`. With a key, each lookup counts against that key's plan as any API call does. Our privacy policy is at https://internetdata.io/privacy, and questions go to support@internetdata.io.
+For each player who joins, the plugin sends their address to `api.internetdata.io` and nothing else about them: no name, no UUID. Each answer is kept in memory for `cache-minutes`, an hour by default, so a player who rejoins costs no second lookup, and players joining together from one address share one. Requests name the plugin, its version and the server software in their `User-Agent`. With a key, each lookup counts against that key's plan as any API call does. Our privacy policy is at [internetdata.io/privacy](https://internetdata.io/privacy?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin), and questions go to support@internetdata.io.
 
 ## Building
 
@@ -131,7 +131,7 @@ There are official InternetData client libraries available for many languages in
 
 Geolocation, anonymity, ownership, network, service and domain data for any IP address, AS or domain, by API or as databases you download.
 
-[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.internetdata.io/internetdata-public/brand/logo-dark.svg"><img src="https://s3.internetdata.io/internetdata-public/brand/logo.svg" alt="InternetData" height="40"/></picture>](https://internetdata.io/?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin)
 
 ## License
 
