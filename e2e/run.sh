@@ -195,7 +195,7 @@ EOF
         probe "$port" staff 8.8.4.4 $mode || ok=1
     expect "a private address gets in" "$admitted" "$(admitted_text "$project" lobby)" \
         probe "$port" lan 10.1.2.3 $mode || ok=1
-    expect "the same Tor exit again is refused" "DISCONNECT" "Tor" probe "$port" bot3 45.83.91.1 || ok=1
+    expect "the same Tor node again is refused" "DISCONNECT" "Tor" probe "$port" bot3 45.83.91.1 || ok=1
     if [[ "$proxy" == y ]]; then
         expect "a home connection in Germany gets in" "$admitted" "$(admitted_text "$project" eu)" \
             probe "$port" jan 84.128.1.2 $mode || ok=1

@@ -27,7 +27,7 @@ public final class StubApi {
             + "\"last_seen\":\"2026-11-13\"}";
 
     private static final Map<String, String> ANSWERS = Map.of(
-            // A Tor exit.
+            // A Tor node.
             "/45.83.91.1", answer("45.83.91.1", "tor", String.format(LOCATION, "EU", "Europe", "DE", "Germany"),
                     String.format(ASN, 208323, "Foundation for Applied Privacy", "45.83.91.0/24")),
             // A home connection in Brazil, which no routing names.
@@ -47,7 +47,7 @@ public final class StubApi {
             "/146.70.116.130", answer("146.70.116.130", "",
                     String.format(LOCATION, "OC", "Oceania", "AU", "Australia"),
                     String.format(ASN, 9009, "M247 Europe SRL", "146.70.116.0/24")),
-            // A Tor exit that bypass.txt lists, so it must never be asked about.
+            // A Tor node that bypass.txt lists, so it must never be asked about.
             "/8.8.4.4", answer("8.8.4.4", "tor",
                     String.format(LOCATION, "NA", "North America", "US", "United States"),
                     String.format(ASN, 15169, "Google LLC", "8.8.4.0/24")));
