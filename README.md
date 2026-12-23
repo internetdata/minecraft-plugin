@@ -11,7 +11,7 @@ It checks each player's address as they join, refuses or flags to your staff the
 
 Download `InternetData-<version>.jar` from the [latest release](https://github.com/internetdata/minecraft-plugin/releases/latest) or [SpigotMC](https://www.spigotmc.org/resources/internetdata.141361/) and put it in your server's `plugins` folder, then restart. On a network, install it on the proxy alone: Velocity or BungeeCord sees each player once, before any server behind it does.
 
-The plugin needs no account to try. Without one it checks countries, routing, Tor, privacy relays and anycast, and signed in to a free account it checks the same on your organization's quota. VPNs, proxies, hosting networks, mobile networks and satellites need a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin). To sign in, run this from the console:
+The plugin needs no account to try. Without one it checks countries, routing, Tor, privacy relays and anycast, and signed in to a free account it checks the same on your organization's quota. VPNs and hosting networks need a [paid plan](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin), and proxies, mobile networks and satellites one that includes them. To sign in, run this from the console:
 
 ```console
 /inetd login
@@ -30,10 +30,10 @@ It runs on Java 17 or newer: Paper, Spigot, Purpur, Folia and other Bukkit serve
 | `vpn` | Commercial VPN servers | a paid plan | `block` |
 | `tor` | Tor relays | nothing | `block` |
 | `hosting` | Datacenters and cloud providers | a paid plan | `block` |
-| `proxy` | Residential, datacenter, mobile and public proxies | a paid plan | `block` |
+| `proxy` | Residential, datacenter, mobile and public proxies | a paid plan that includes it | `block` |
 | `relay` | Privacy relays and company web gateways, like iCloud Private Relay | nothing | `alert` |
-| `carrier` | Mobile networks, whose addresses many players share | a paid plan | `alert` |
-| `satellite` | Satellite internet, like Starlink | a paid plan | `alert` |
+| `carrier` | Mobile networks, whose addresses many players share | a paid plan that includes it | `alert` |
+| `satellite` | Satellite internet, like Starlink | a paid plan that includes it | `alert` |
 | `anycast` | Anycast addresses, which many places announce at once | nothing | `alert` |
 
 A paid plan names the VPN, hosting or proxy provider in your messages. A privacy relay is judged by `relay` alone, even where it runs on a hosting network, so iCloud Private Relay and WARP users are flagged to staff rather than refused. A check your plan doesn't answer is skipped, and the console says so once. The [pricing page](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin) says what each plan answers.
