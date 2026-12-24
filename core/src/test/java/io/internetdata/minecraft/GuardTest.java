@@ -55,7 +55,7 @@ class GuardTest {
         assertEquals(List.of(), problems);
         Path file = dir.resolve("bypass.txt");
         Files.writeString(file, bypass);
-        return new Guard(settings, Bypass.load(file, problems), client, warnings::add);
+        return new Guard(settings, Bypass.load(file, problems), client, settings.apiKey != null, warnings::add);
     }
 
     private Verdict check(Guard guard, String ip) throws Exception {
@@ -122,6 +122,31 @@ class GuardTest {
         Verdict verdict = check(guard("api-key: \"id_test_0123456789abcdef\"\nchecks: {hosting: alert, relay: block}", ""), ip);
         assertEquals(Action.BLOCK, verdict.action());
         assertEquals(List.of("privacy relay (iCloud Private Relay)"), verdict.reasons());
+    }
+
+    @Test
+    void aRelayAlsoSeenInAProxyPoolIsJudgedAsARelayAlone() throws Exception {
+        String ip = "146.75.128.1";
+        api.answer("/" + ip, Answers.paidRelay(ip).replace("\"is_resproxy\":false", "\"is_resproxy\":true")
+                .replace("\"is_pubproxy\":false", "\"is_pubproxy\":true"));
+        String key = "api-key: \"id_test_0123456789abcdef\"\n";
+        assertEquals(Action.ALLOW, check(guard(key + "checks: {proxy: block, relay: allow}", ""), ip).action());
+        assertEquals(List.of("privacy relay (iCloud Private Relay)"),
+                check(guard(key + "checks: {proxy: block, relay: block}", ""), ip).reasons());
+    }
+
+    @Test
+    void aKeyFromTheEnvironmentIsNotToldToSignIn() throws Exception {
+        String ip = "177.0.0.9";
+        api.answer("/" + ip, Answers.keyless(ip));
+        List<String> problems = new ArrayList<>();
+        Settings settings = Settings.parse(
+                ConfigFile.parse(NOTHING.replace("vpn: allow", "vpn: block")), ConfigFile.defaults(), problems);
+        Path file = dir.resolve("bypass.txt");
+        Files.writeString(file, "");
+        check(new Guard(settings, Bypass.load(file, problems), client, true, warnings::add), ip);
+        assertEquals(List.of("checks.vpn is block, but your key's answer doesn't carry it, and it needs a paid plan, "
+                + "so it never matches."), warnings);
     }
 
     @Test

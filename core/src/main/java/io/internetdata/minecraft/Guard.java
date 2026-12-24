@@ -30,13 +30,16 @@ final class Guard {
     private final Settings settings;
     private final Bypass bypass;
     private final InternetData client;
+    private final boolean keyed;
     private final Consumer<String> warnOnce;
     private final AtomicBoolean privateSeen = new AtomicBoolean();
 
-    Guard(Settings settings, Bypass bypass, InternetData client, Consumer<String> warnOnce) {
+    /** {@code keyed} says whether lookups go with an API key, from config.yml or the environment. */
+    Guard(Settings settings, Bypass bypass, InternetData client, boolean keyed, Consumer<String> warnOnce) {
         this.settings = settings;
         this.bypass = bypass;
         this.client = client;
+        this.keyed = keyed;
         this.warnOnce = warnOnce;
     }
 
@@ -125,7 +128,7 @@ final class Guard {
 
     // Why a check's answer is missing, as config.yml's comments put it.
     private String needs() {
-        return settings.apiKey == null
+        return !keyed
                 ? "it needs a paid plan (run /inetd login to sign in)"
                 : "your key's answer doesn't carry it, and it needs a paid plan";
     }
