@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.12 - 2026-12-24
+
+### Fixes
+
+- A player on iCloud Private Relay or WARP is no longer refused as a proxy: the `relay` check alone decides ([`f9d0861`](https://github.com/internetdata/minecraft-plugin/commit/f9d0861a39aa65c24400ef55533de256dffb5902))
+- With your key in `INTERNETDATA_API_KEY`, the console no longer asks you to sign in for a check your plan lacks ([`f9d0861`](https://github.com/internetdata/minecraft-plugin/commit/f9d0861a39aa65c24400ef55533de256dffb5902))
+
 ## 1.0.11 - 2026-12-06
 
 ### Fixes
