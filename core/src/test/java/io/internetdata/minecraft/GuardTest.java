@@ -75,12 +75,12 @@ class GuardTest {
         api.answer("/" + TOR_IP, Answers.keyless(TOR_IP));
         assertEquals(Action.ALLOW, check(guard("", ""), TOR_IP).action());
         assertEquals(5, warnings.size(), warnings.toString());
-        assertTrue(warnings.get(0).startsWith("checks.vpn is block, but it needs a paid plan"), warnings.get(0));
-        assertTrue(warnings.get(1).startsWith("checks.hosting is block, but it needs a paid plan"), warnings.get(1));
-        assertTrue(warnings.get(2).startsWith("checks.proxy is block") && warnings.get(2).contains("/inetd login"),
-                warnings.get(2));
-        assertTrue(warnings.get(3).startsWith("checks.carrier is alert, but it needs a paid plan"), warnings.get(3));
-        assertTrue(warnings.get(4).startsWith("checks.satellite is alert, but it needs a paid plan"), warnings.get(4));
+        assertTrue(warnings.get(0).startsWith("checks.vpn is block, but it needs a paid plan (run"), warnings.get(0));
+        assertTrue(warnings.get(1).startsWith("checks.hosting is block, but it needs a paid plan (run"), warnings.get(1));
+        String above = ", but it needs a paid plan that includes it (run /inetd login";
+        assertTrue(warnings.get(2).startsWith("checks.proxy is block" + above), warnings.get(2));
+        assertTrue(warnings.get(3).startsWith("checks.carrier is alert" + above), warnings.get(3));
+        assertTrue(warnings.get(4).startsWith("checks.satellite is alert" + above), warnings.get(4));
     }
 
     @Test
@@ -157,9 +157,10 @@ class GuardTest {
         assertEquals(Action.ALERT, verdict.action());
         assertEquals(List.of("privacy relay (iCloud Private Relay)", "anycast (SpaceX Services, Inc.)"),
                 verdict.reasons());
-        String needs = " but it needs a paid plan (run /inetd login to sign in), "
+        String needs = " but it needs a paid plan that includes it (run /inetd login to sign in), "
                 + "so it never matches.";
-        assertEquals(List.of("checks.hosting is block," + needs, "checks.carrier is alert," + needs,
+        assertEquals(List.of("checks.hosting is block," + needs.replace(" that includes it", ""),
+                "checks.carrier is alert," + needs,
                 "checks.satellite is alert," + needs), warnings);
     }
 

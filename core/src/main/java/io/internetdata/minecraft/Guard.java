@@ -90,7 +90,7 @@ final class Guard {
                 continue;
             }
             if (!check.served(result)) {
-                warnOnce.accept("checks." + check.key() + " is " + action.key() + ", but " + needs()
+                warnOnce.accept("checks." + check.key() + " is " + action.key() + ", but " + needs(check)
                         + ", so it never matches.");
                 continue;
             }
@@ -127,10 +127,12 @@ final class Guard {
     }
 
     // Why a check's answer is missing, as config.yml's comments put it.
-    private String needs() {
+    private String needs(Check check) {
+        // The first paid plan answers these two. The others start above it.
+        String plan = check == Check.VPN || check == Check.HOSTING ? "a paid plan" : "a paid plan that includes it";
         return !keyed
-                ? "it needs a paid plan (run /inetd login to sign in)"
-                : "your key's answer doesn't carry it, and it needs a paid plan";
+                ? "it needs " + plan + " (run /inetd login to sign in)"
+                : "your key's answer doesn't carry it, and it needs " + plan;
     }
 
     /** The reasons for each action seen, to report the strongest action's. */
