@@ -2,6 +2,16 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.0 - 2026-12-26
+
+### Features
+
+- Let in a player whose carrier's address is marked as a residential or mobile proxy, which one phone running a proxy app does to everyone behind it, and alert staff. `block-phone-proxies: true` blocks them ([`66a29d1`](https://github.com/internetdata/minecraft-plugin/commit/66a29d1fea10ab76ce6582024e725eb92cfabaf6))
+
+### Fixes
+
+- Tell staff of each player let in from an address that several share, up to five in ten minutes: they heard of the first alone ([`66a29d1`](https://github.com/internetdata/minecraft-plugin/commit/66a29d1fea10ab76ce6582024e725eb92cfabaf6)), ([`4ade68e`](https://github.com/internetdata/minecraft-plugin/commit/4ade68e800808cec1fd16d49f7c5ee966ce6c624))
+
 ## 1.0.12 - 2026-12-24
 
 ### Fixes
