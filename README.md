@@ -107,7 +107,7 @@ Players and addresses that are never checked live in `bypass.txt`, beside `confi
 
 ## Messages
 
-`messages.kick` is shown to a player refused by a check or a rule, and `messages.kick-country` to one refused by country. Staff with `internetdata.alerts` see `messages.alert` and `messages.blocked`, which the console logs too, at most five lines every ten seconds so a bot flood can't bury your chat. A player who gets in is mentioned once in ten minutes, and so is an address that's refused, whatever names it tries. Use `&` color codes and `&#rrggbb` for any color. `{player}`, `{ip}`, `{country}` and `{reason}` are filled in, the last with what matched, like `Tor` or `satellite (Starlink)`.
+`messages.kick` is shown to a player refused by a check or a rule, and `messages.kick-country` to one refused by country. Staff with `internetdata.alerts` see `messages.alert` and `messages.blocked`, which the console logs too, at most five lines every ten seconds so a bot flood can't bury your chat. A player who gets in is mentioned once in ten minutes, and so is an address that's refused, whatever names it tries. If more than five players get in from one address, the alerts say so and stop naming them. Use `&` color codes and `&#rrggbb` for any color. `{player}`, `{ip}`, `{country}` and `{reason}` are filled in, the last with what matched, like `Tor` or `satellite (Starlink)`.
 
 ## When a lookup fails
 
