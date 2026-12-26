@@ -32,6 +32,11 @@ checks:
   # Anycast addresses, which many places announce at once, so no one player's home is behind one.
   anycast: alert
 
+# One phone that runs a proxy app marks its carrier's address as a proxy, for the thousands of phones
+# behind that address. So where proxy is set to block, a residential or mobile proxy on a mobile
+# network only alerts. true blocks it too, and with it every player on such an address.
+block-phone-proxies: false
+
 # Countries by two-letter code, like US, DE or BR.
 countries:
   # Refuse players from these countries.

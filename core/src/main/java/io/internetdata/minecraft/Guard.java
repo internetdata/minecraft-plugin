@@ -85,7 +85,7 @@ final class Guard {
         Tally tally = new Tally();
         for (Map.Entry<Check, Action> entry : settings.checks.entrySet()) {
             Check check = entry.getKey();
-            Action action = entry.getValue();
+            Action action = softened(check, entry.getValue(), result);
             if (action == Action.ALLOW) {
                 continue;
             }
@@ -108,6 +108,18 @@ final class Guard {
             }
         }
         return tally.verdict(result);
+    }
+
+    // A phone network puts thousands of players behind one address, and one phone with a proxy app marks it
+    // as a residential or mobile proxy for all of them, so there those two alert where the check would block.
+    // The other kinds are servers, on whatever network.
+    private Action softened(Check check, Action action, Result result) {
+        if (check != Check.PROXY || action != Action.BLOCK || settings.blockPhoneProxies
+                || !result.isCarrier().orElse(false)) {
+            return action;
+        }
+        boolean server = result.isDcproxy().orElse(false) || result.isPubproxy().orElse(false);
+        return server ? action : Action.ALERT;
     }
 
     private void countries(Result result, Tally tally) {

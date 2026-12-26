@@ -100,6 +100,28 @@ class EngineTest {
     }
 
     @Test
+    void eachPlayerLetInFromASharedAddressIsToldOfOnce() throws Exception {
+        String ip = "172.58.0.1";
+        api.answer("/" + ip, Answers.phone(ip, "is_mobproxy"));
+        enable();
+        for (String name : List.of("Steve", "Alex", "Steve")) {
+            assertFalse(engine.login(name, UUID.randomUUID(), InetAddress.getByName(ip)).isBlocked());
+        }
+        assertEquals(2, platform.notified.size(), platform.notified.toString());
+        assertTrue(platform.notified.get(1).contains("Alex"), platform.notified.toString());
+    }
+
+    @Test
+    void aRefusedAddressIsToldOfOnceWhateverNamesItTries() throws Exception {
+        api.answer("/" + TOR_IP, Answers.keyless(TOR_IP, "tor"));
+        enable();
+        for (String name : List.of("Bot1", "Bot2", "Bot3")) {
+            assertTrue(engine.login(name, UUID.randomUUID(), InetAddress.getByName(TOR_IP)).isBlocked());
+        }
+        assertEquals(1, platform.notified.size(), platform.notified.toString());
+    }
+
+    @Test
     void aFlaggedLoginIsToldToStaffWithTheirCountry() throws Exception {
         String ip = "98.97.1.2";
         api.answer("/" + ip, Answers.keylessAt(ip, Answers.LOCATION_BR, Answers.ASN_STARLINK, "relay"));

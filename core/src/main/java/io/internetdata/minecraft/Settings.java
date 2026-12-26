@@ -25,7 +25,8 @@ import java.util.regex.Pattern;
  */
 final class Settings {
     private static final Set<String> KEYS = Set.of(
-            "api-key", "checks", "countries", "routing", "rules", "messages", "fail-closed", "cache-minutes");
+            "api-key", "checks", "block-phone-proxies", "countries", "routing", "rules", "messages", "fail-closed",
+            "cache-minutes");
     private static final Set<String> MESSAGES = Set.of("kick", "kick-country", "failed", "alert", "blocked");
     private static final Pattern COUNTRY = Pattern.compile("[A-Z]{2}");
     // The continents an answer's location names, by the codes it uses.
@@ -34,6 +35,7 @@ final class Settings {
 
     final String apiKey;
     final Map<Check, Action> checks;
+    final boolean blockPhoneProxies;
     final Set<String> blockCountries;
     final Set<String> allowCountries;
     final Map<String, String> routeCountries;
@@ -43,12 +45,13 @@ final class Settings {
     final boolean failClosed;
     final Duration cacheTtl;
 
-    private Settings(String apiKey, Map<Check, Action> checks, Set<String> blockCountries,
-            Set<String> allowCountries, Map<String, String> routeCountries,
+    private Settings(String apiKey, Map<Check, Action> checks, boolean blockPhoneProxies,
+            Set<String> blockCountries, Set<String> allowCountries, Map<String, String> routeCountries,
             Map<String, String> routeContinents, List<Rule> rules, Map<String, String> messages,
             boolean failClosed, Duration cacheTtl) {
         this.apiKey = apiKey;
         this.checks = Collections.unmodifiableMap(checks);
+        this.blockPhoneProxies = blockPhoneProxies;
         this.blockCountries = Collections.unmodifiableSet(blockCountries);
         this.allowCountries = Collections.unmodifiableSet(allowCountries);
         this.routeCountries = Collections.unmodifiableMap(routeCountries);
@@ -121,6 +124,8 @@ final class Settings {
             checks.put(check, action);
         }
 
+        boolean blockPhoneProxies = read.bool("block-phone-proxies");
+
         Map<String, Object> countries = read.section("countries");
         Set<String> block = countries(countries.get("block"), "countries.block", problems);
         Set<String> allow = countries(countries.get("allow"), "countries.allow", problems);
@@ -169,8 +174,9 @@ final class Settings {
 
         boolean failClosed = read.bool("fail-closed");
         int minutes = read.integer("cache-minutes", 0, MAX_CACHE_MINUTES);
-        return new Settings(apiKey == null || apiKey.isBlank() ? null : apiKey.strip(), checks, block, allow,
-                routeCountries, routeContinents, rules, messages, failClosed, Duration.ofMinutes(minutes));
+        return new Settings(apiKey == null || apiKey.isBlank() ? null : apiKey.strip(), checks, blockPhoneProxies,
+                block, allow, routeCountries, routeContinents, rules, messages, failClosed,
+                Duration.ofMinutes(minutes));
     }
 
     private static Set<String> countries(Object raw, String name, List<String> problems) {

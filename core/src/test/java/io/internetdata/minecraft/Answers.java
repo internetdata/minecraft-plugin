@@ -100,6 +100,15 @@ final class Answers {
                 + "\"country\":\"US\"},\"hostname\":\"\",\"abuse\":{\"email\":\"abuse@cloudflare.com\"}}";
     }
 
+    /** A paid plan: a mobile network's address, whose {@code flags} are true too, each by its member's name. */
+    static String phone(String ip, String... flags) {
+        String answer = paidClean(ip, LOCATION_AT, ASN_ISP, "carrier", "{\"provider\":\"tmobile\",\"provider_name\":\"T-Mobile\"}");
+        for (String flag : flags) {
+            answer = answer.replace("\"" + flag + "\":false", "\"" + flag + "\":true");
+        }
+        return answer;
+    }
+
     /**
      * A paid plan, an ordinary connection: every flag false and every detail empty, but those named in
      * {@code details}, each a member and its JSON, whose flag is true.

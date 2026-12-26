@@ -37,6 +37,7 @@ class SettingsTest {
         assertEquals(Action.ALERT, settings.checks.get(Check.CARRIER));
         assertEquals(Action.ALERT, settings.checks.get(Check.SATELLITE));
         assertEquals(Action.ALERT, settings.checks.get(Check.ANYCAST));
+        assertEquals(false, settings.blockPhoneProxies);
         assertEquals(Duration.ofMinutes(60), settings.cacheTtl);
         assertTrue(settings.message("kick").contains("{reason}"));
         assertEquals(List.of(), settings.rules);

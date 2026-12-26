@@ -136,6 +136,28 @@ class GuardTest {
     }
 
     @Test
+    void aProxyOnAPhoneNetworkAlertsWhereItWouldBlock() throws Exception {
+        String ip = "172.58.0.1";
+        String key = "api-key: \"id_test_0123456789abcdef\"\nchecks: {proxy: block}\n";
+        api.answer("/" + ip, Answers.phone(ip, "is_resproxy", "is_mobproxy"));
+        Verdict verdict = check(guard(key, ""), ip);
+        assertEquals(Action.ALERT, verdict.action());
+        assertTrue(verdict.reasons().contains("residential proxy"), verdict.reasons().toString());
+        assertEquals(Action.BLOCK, check(guard(key + "block-phone-proxies: true", ""), ip).action());
+    }
+
+    @Test
+    void aProxyServerOnAPhoneNetworkIsStillBlocked() throws Exception {
+        String key = "api-key: \"id_test_0123456789abcdef\"\nchecks: {proxy: block, vpn: block}\n";
+        String ip = "172.58.1.0";
+        for (String flag : List.of("is_dcproxy", "is_pubproxy", "is_vpn")) {
+            ip = ip.substring(0, ip.length() - 1) + flag.length();
+            api.answer("/" + ip, Answers.phone(ip, flag, "is_mobproxy"));
+            assertEquals(Action.BLOCK, check(guard(key, ""), ip).action(), flag);
+        }
+    }
+
+    @Test
     void aKeyFromTheEnvironmentIsNotToldToSignIn() throws Exception {
         String ip = "177.0.0.9";
         api.answer("/" + ip, Answers.keyless(ip));
