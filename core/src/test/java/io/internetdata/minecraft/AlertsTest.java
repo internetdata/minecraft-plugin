@@ -69,6 +69,24 @@ class AlertsTest {
     }
 
     @Test
+    void aPlayerWhoseLineIsHeldBackIsNotOneOfTheNamed() throws Exception {
+        FakePlatform platform = new FakePlatform(dir);
+        long[] now = {0};
+        Alerts alerts = new Alerts(platform, timer, () -> now[0]);
+        for (int i = 0; i < Alerts.BURST; i++) {
+            alerts.refused("203.0.113." + i, "refused " + i);
+        }
+        for (int i = 0; i < Alerts.NAMED; i++) {
+            alerts.letIn("172.58.0.1", "Held" + i, "held " + i);
+        }
+        assertEquals(Alerts.BURST, platform.notified.size());
+
+        now[0] = 11 * SECOND;
+        alerts.letIn("172.58.0.1", "Steve", "Steve joined");
+        assertEquals(Engine.ALERTS + " Steve joined", platform.notified.get(platform.notified.size() - 1));
+    }
+
+    @Test
     void aFloodFromOneAddressIsCountedAndThenSaidToGoOn() throws Exception {
         FakePlatform platform = new FakePlatform(dir);
         long[] now = {10 * SECOND - TimeUnit.MILLISECONDS.toNanos(20)};

@@ -30,6 +30,7 @@ class TextTest {
         assertEquals("Run §finetd login §cagain. See https://docs.internetdata.io/integrations/minecraft",
                 Text.forProxyConsole("Run §f/inetd login §cagain. See https://docs.internetdata.io/integrations/minecraft"));
         assertEquals("Try inetd status", Text.forProxyConsole("Try /inetd status"));
+        assertEquals("couldn't write /srv/plugins/internetdata", Text.forProxyConsole("couldn't write /srv/plugins/internetdata"));
     }
 
     @Test
