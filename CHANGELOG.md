@@ -2,6 +2,14 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.1 - 2026-12-28
+
+### Fixes
+
+- Tell staff how many joined in a flood from one address, and that more are joining. The count left out every player past the first five, and that line could go missing for ten minutes ([`0df2673`](https://github.com/internetdata/minecraft-plugin/commit/0df26735ebf3c2407cd9518d7b33cb39afadcbe6), [`78a0331`](https://github.com/internetdata/minecraft-plugin/commit/78a0331dc115129b570cd0338c513e1f0b506c58))
+- On Velocity and BungeeCord, never look up a player who is in `bypass.txt` by name. Their address was sent as they connected ([`0df2673`](https://github.com/internetdata/minecraft-plugin/commit/0df26735ebf3c2407cd9518d7b33cb39afadcbe6))
+- Write commands without a slash in the console of Velocity and BungeeCord, which doesn't take one ([`0df2673`](https://github.com/internetdata/minecraft-plugin/commit/0df26735ebf3c2407cd9518d7b33cb39afadcbe6), [`78a0331`](https://github.com/internetdata/minecraft-plugin/commit/78a0331dc115129b570cd0338c513e1f0b506c58))
+
 ## 1.1.0 - 2026-12-26
 
 ### Features
