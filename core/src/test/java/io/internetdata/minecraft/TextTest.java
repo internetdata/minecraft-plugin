@@ -26,6 +26,13 @@ class TextTest {
     }
 
     @Test
+    void aProxysConsoleIsShownCommandsWithoutTheirSlash() {
+        assertEquals("Run §finetd login §cagain. See https://docs.internetdata.io/integrations/minecraft",
+                Text.forProxyConsole("Run §f/inetd login §cagain. See https://docs.internetdata.io/integrations/minecraft"));
+        assertEquals("Try inetd status", Text.forProxyConsole("Try /inetd status"));
+    }
+
+    @Test
     void aLogLineHasNoCodes() {
         assertEquals("Refused Steve: VPN", Text.plain("&8&lRefused &#00ff00Steve§r: VPN"));
     }

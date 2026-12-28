@@ -1,6 +1,7 @@
 # InternetData checks each player's address as they join: it refuses or flags the ones from the
 # countries and networks you choose, and on a Velocity or BungeeCord proxy sends each to the server
-# you set for where they are. Run /inetd reload after editing this file.
+# you set for where they are. Run /inetd reload after editing this file. The console of a proxy takes
+# each command here without its slash.
 # Guide: https://docs.internetdata.io/integrations/minecraft
 
 # Your API key. Run /inetd login to sign in and have it filled in for you, or paste one from

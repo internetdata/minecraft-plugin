@@ -150,8 +150,8 @@ public final class Engine {
     }
 
     /** Starts the lookup a later {@link #login} for this address will need, as the connection arrives. */
-    public void prefetch(InetAddress address) {
-        state.guard().prefetch(address);
+    public void prefetch(String name, InetAddress address) {
+        state.guard().prefetch(name, address);
     }
 
     /**

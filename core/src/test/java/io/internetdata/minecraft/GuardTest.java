@@ -404,8 +404,22 @@ class GuardTest {
     void aPrefetchIsTheLookupTheLoginThenUses() throws Exception {
         api.route("/" + TOR_IP, request -> new StubApi.Answer(200, Answers.keyless(TOR_IP, "tor"), 300));
         Guard guard = guard("", "");
-        guard.prefetch(InetAddress.getByName(TOR_IP));
+        guard.prefetch("Alex", InetAddress.getByName(TOR_IP));
         assertEquals(Action.BLOCK, check(guard, TOR_IP).action());
+        assertEquals(1, api.count("/" + TOR_IP));
+    }
+
+    @Test
+    void aNameInTheBypassListIsNotLookedUpAheadOfItsLogin() throws Exception {
+        api.answer("/" + TOR_IP, Answers.keyless(TOR_IP, "tor"));
+        InetAddress address = InetAddress.getByName(TOR_IP);
+        Guard guard = guard("", "notch");
+        guard.prefetch("Notch", address);
+        assertEquals(Action.ALLOW, guard.check("Notch", PLAYER, address).action());
+        assertEquals(0, api.count("/" + TOR_IP));
+        // Alex, from the same address, is judged as ever.
+        guard.prefetch("Alex", address);
+        assertEquals(Action.BLOCK, guard.check("Alex", UUID.randomUUID(), address).action());
         assertEquals(1, api.count("/" + TOR_IP));
     }
 

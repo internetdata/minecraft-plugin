@@ -63,7 +63,7 @@ public final class InternetDataVelocity {
     @Subscribe(order = PostOrder.LATE)
     public void onPreLogin(PreLoginEvent event) {
         if (event.getResult().isAllowed()) {
-            engine.prefetch(event.getConnection().getRemoteAddress().getAddress());
+            engine.prefetch(event.getUsername(), event.getConnection().getRemoteAddress().getAddress());
         }
     }
 

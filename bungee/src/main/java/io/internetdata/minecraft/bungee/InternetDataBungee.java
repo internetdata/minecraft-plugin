@@ -47,7 +47,7 @@ public final class InternetDataBungee extends Plugin implements Listener {
     public void onPreLogin(PreLoginEvent event) {
         InetAddress address = address(event.getConnection());
         if (!event.isCancelled() && address != null) {
-            engine.prefetch(address);
+            engine.prefetch(event.getConnection().getName(), address);
         }
     }
 
