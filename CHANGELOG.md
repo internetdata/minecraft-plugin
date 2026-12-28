@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.2 - 2026-12-28
+
+### Fixes
+
+- Tell staff of a player from a busy address once in ten minutes. Past a hundred names from one address, each reconnect of the next player was told again, and somebody who joined late was told of twice within seconds ([`ed80916`](https://github.com/internetdata/minecraft-plugin/commit/ed809168b3c063b5851c66e1b739377a939f84b0), [`45c7e42`](https://github.com/internetdata/minecraft-plugin/commit/45c7e42aad2826b6da6dd239657c7b810ddab846))
+
 ## 1.1.1 - 2026-12-28
 
 ### Fixes
