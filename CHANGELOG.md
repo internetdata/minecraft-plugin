@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.3 - 2026-12-29
+
+### Fixes
+
+- Tell staff once of a player who joins, or comes back, while a flood of made-up names arrives from the same address ([`e43b451`](https://github.com/internetdata/minecraft-plugin/commit/e43b4518546a685b706a634feb307104a07fe9d3), [`3c5c8b3`](https://github.com/internetdata/minecraft-plugin/commit/3c5c8b3548ac6ca20aa9b329ca6e6ad68c607441))
+
 ## 1.1.2 - 2026-12-28
 
 ### Fixes
