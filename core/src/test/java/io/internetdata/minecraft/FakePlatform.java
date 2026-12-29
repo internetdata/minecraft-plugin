@@ -18,6 +18,8 @@ final class FakePlatform implements Platform {
     final Map<String, OnlinePlayer> online = new ConcurrentHashMap<>();
     // Empty for a server; a proxy's servers otherwise.
     volatile Optional<Set<String>> servers = Optional.empty();
+    /** What happens while a line is on its way to staff. */
+    Runnable onNotify = () -> { };
 
     FakePlatform(Path dir) {
         this.dir = dir;
@@ -51,6 +53,7 @@ final class FakePlatform implements Platform {
     @Override
     public void notify(String permission, String text) {
         notified.add(permission + " " + text);
+        onNotify.run();
     }
 
     @Override
