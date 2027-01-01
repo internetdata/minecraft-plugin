@@ -167,7 +167,7 @@ class CommandsTest {
     void statusWithNoKeySaysHowToSignIn() {
         run("status");
         assertTrue(said.get(0).startsWith("InternetData " + engine.version() + " on Fake 1.0"), said.toString());
-        assertEquals("Checks: vpn block, tor block, hosting block, proxy block, relay alert, carrier alert, "
+        assertEquals("Checks: vpn block, tor block, hosting block, proxy block, ispproxy alert, relay alert, carrier alert, "
                 + "satellite alert, anycast alert", said.get(1));
         assertEquals("Since the server started: 0 logins checked, 0 refused, 0 flagged, 0 bypassed, 0 lookups failed.",
                 said.get(2));
@@ -180,7 +180,7 @@ class CommandsTest {
         Files.writeString(dir.resolve("config.yml"), "checks: {vpn: allert}\n");
         run("reload");
         assertEquals("Read config.yml and bypass.txt again. Checks: vpn block, tor block, hosting block, "
-                + "proxy block, relay alert, carrier alert, satellite alert, anycast alert", said.get(0));
+                + "proxy block, ispproxy alert, relay alert, carrier alert, satellite alert, anycast alert", said.get(0));
         assertEquals("checks.vpn is 'allert', not block, alert or allow", said.get(1));
     }
 

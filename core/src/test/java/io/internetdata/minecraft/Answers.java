@@ -69,14 +69,14 @@ final class Answers {
     /** A paid plan: every member, here a Mullvad exit in an M247 range also seen in a residential pool. */
     static String paid(String ip) {
         return "{\"ip\":\"" + ip + "\",\"is_bogon\":false,\"is_vpn\":true,\"is_tor\":false,\"is_relay\":false,"
-                + "\"is_resproxy\":true,\"is_dcproxy\":false,\"is_mobproxy\":false,\"is_pubproxy\":false,"
+                + "\"is_resproxy\":true,\"is_dcproxy\":false,\"is_ispproxy\":false,\"is_mobproxy\":false,\"is_pubproxy\":false,"
                 + "\"is_hosting\":true,\"is_cdn\":false,\"is_anycast\":false,\"is_carrier\":false,\"is_satellite\":false,"
                 + "\"is_ssh\":false,\"is_smtp\":false,\"is_web\":false,\"is_dns_resolver\":false,\"is_bittorrent\":false,"
                 + "\"vpn\":{\"provider\":\"mullvad\",\"provider_name\":\"Mullvad\",\"confidence\":\"high\","
                 + "\"last_seen\":\"2026-11-13\"},\"tor\":{},\"relay\":{},"
                 + "\"resproxy\":{\"provider\":\"brightdata\",\"provider_name\":\"Bright Data\",\"first_seen\":\"2026-08-01\","
                 + "\"last_seen\":\"2026-11-13\",\"hits\":7,\"hits_days_pct\":42,\"providers_num\":2},"
-                + "\"dcproxy\":{},\"mobproxy\":{},\"pubproxy\":{},"
+                + "\"dcproxy\":{},\"ispproxy\":{},\"mobproxy\":{},\"pubproxy\":{},"
                 + "\"hosting\":{\"provider\":\"m247\",\"provider_name\":\"M247\",\"confidence\":\"high\","
                 + "\"last_seen\":\"2026-11-13\"},\"cdn\":{},\"carrier\":{},\"satellite\":{},\"ssh\":{},\"smtp\":{},"
                 + "\"web\":[],\"dns_resolver\":{},\"bittorrent\":{},"
@@ -88,10 +88,10 @@ final class Answers {
     /** A paid plan: an iCloud Private Relay exit on Cloudflare, which answers is_hosting as well as is_relay. */
     static String paidRelay(String ip) {
         return "{\"ip\":\"" + ip + "\",\"is_bogon\":false,\"is_vpn\":false,\"is_tor\":false,\"is_relay\":true,"
-                + "\"is_resproxy\":false,\"is_dcproxy\":false,\"is_mobproxy\":false,\"is_pubproxy\":false,"
+                + "\"is_resproxy\":false,\"is_dcproxy\":false,\"is_ispproxy\":false,\"is_mobproxy\":false,\"is_pubproxy\":false,"
                 + "\"is_hosting\":true,\"is_cdn\":false,\"is_anycast\":false,\"is_carrier\":false,\"is_satellite\":false,"
                 + "\"is_ssh\":false,\"is_smtp\":false,\"is_web\":false,\"is_dns_resolver\":false,\"is_bittorrent\":false,"
-                + "\"vpn\":{},\"tor\":{},\"relay\":" + RELAY + ",\"resproxy\":{},\"dcproxy\":{},\"mobproxy\":{},"
+                + "\"vpn\":{},\"tor\":{},\"relay\":" + RELAY + ",\"resproxy\":{},\"dcproxy\":{},\"ispproxy\":{},\"mobproxy\":{},"
                 + "\"pubproxy\":{},\"hosting\":{\"provider\":\"cloudflare\",\"provider_name\":\"Cloudflare\","
                 + "\"confidence\":\"high\",\"last_seen\":\"2026-11-13\"},\"cdn\":{},\"carrier\":{},\"satellite\":{},"
                 + "\"ssh\":{},\"smtp\":{},\"web\":[],\"dns_resolver\":{},\"bittorrent\":{},"
@@ -114,26 +114,20 @@ final class Answers {
      * {@code details}, each a member and its JSON, whose flag is true.
      */
     static String paidClean(String ip, String location, String asn, String... details) {
-        StringBuilder flags = new StringBuilder();
-        StringBuilder objects = new StringBuilder();
-        for (String member : new String[] {"carrier", "satellite"}) {
-            String detail = "{}";
-            for (int i = 0; i + 1 < details.length; i += 2) {
-                if (details[i].equals(member)) {
-                    detail = details[i + 1];
-                }
-            }
-            flags.append(",\"is_").append(member).append("\":").append(!detail.equals("{}"));
-            objects.append(",\"").append(member).append("\":").append(detail);
-        }
-        return "{\"ip\":\"" + ip + "\",\"is_bogon\":false,\"is_vpn\":false,\"is_tor\":false,\"is_relay\":false,"
-                + "\"is_resproxy\":false,\"is_dcproxy\":false,\"is_mobproxy\":false,\"is_pubproxy\":false,"
-                + "\"is_hosting\":false,\"is_cdn\":false,\"is_anycast\":false" + flags
-                + ",\"is_ssh\":false,\"is_smtp\":false,\"is_web\":false,\"is_dns_resolver\":false,\"is_bittorrent\":false,"
-                + "\"vpn\":{},\"tor\":{},\"relay\":{},\"resproxy\":{},\"dcproxy\":{},\"mobproxy\":{},\"pubproxy\":{},"
-                + "\"hosting\":{},\"cdn\":{}" + objects + ",\"ssh\":{},\"smtp\":{},\"web\":[],\"dns_resolver\":{},"
+        String answer = "{\"ip\":\"" + ip + "\",\"is_bogon\":false,\"is_vpn\":false,\"is_tor\":false,\"is_relay\":false,"
+                + "\"is_resproxy\":false,\"is_dcproxy\":false,\"is_ispproxy\":false,\"is_mobproxy\":false,\"is_pubproxy\":false,"
+                + "\"is_hosting\":false,\"is_cdn\":false,\"is_anycast\":false"
+                + ",\"is_carrier\":false,\"is_satellite\":false,\"is_ssh\":false,\"is_smtp\":false,"
+                + "\"is_web\":false,\"is_dns_resolver\":false,\"is_bittorrent\":false,"
+                + "\"vpn\":{},\"tor\":{},\"relay\":{},\"resproxy\":{},\"dcproxy\":{},\"ispproxy\":{},\"mobproxy\":{},\"pubproxy\":{},"
+                + "\"hosting\":{},\"cdn\":{},\"carrier\":{},\"satellite\":{},\"ssh\":{},\"smtp\":{},\"web\":[],\"dns_resolver\":{},"
                 + "\"bittorrent\":{},\"location\":" + location + ",\"asn\":" + asn + ","
                 + "\"company\":{\"name\":\"\",\"domain\":\"\",\"type\":\"isp\",\"country\":\"\"},\"hostname\":\"\","
                 + "\"abuse\":{\"email\":\"\"}}";
+        for (int i = 0; i + 1 < details.length; i += 2) {
+            answer = answer.replace("\"is_" + details[i] + "\":false", "\"is_" + details[i] + "\":true")
+                    .replace("\"" + details[i] + "\":{}", "\"" + details[i] + "\":" + details[i + 1]);
+        }
+        return answer;
     }
 }

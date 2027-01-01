@@ -6,8 +6,8 @@
 
 # Your API key. Run /inetd login to sign in and have it filled in for you, or paste one from
 # https://app.internetdata.io. Without a key, countries, routing, Tor, relays and anycast work, and a
-# free key checks the same on your organization's quota; vpn, hosting, proxy, carrier and satellite
-# need a paid plan.
+# free key checks the same on your organization's quota; vpn, hosting, proxy, ispproxy, carrier and
+# satellite need a paid plan.
 api-key: ""
 
 # What happens when a joining player's address is one of these:
@@ -23,6 +23,9 @@ checks:
   hosting: block
   # Residential, datacenter, mobile and public proxies. Needs a paid plan.
   proxy: block
+  # Proxy servers in a datacenter, on addresses an internet provider registers or announces. Needs a
+  # paid plan.
+  ispproxy: alert
   # Privacy relays and company web gateways, like iCloud Private Relay.
   relay: alert
   # Mobile networks, whose addresses many players share and swap, so a ban on one misses. Needs a

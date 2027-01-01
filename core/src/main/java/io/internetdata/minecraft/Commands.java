@@ -293,6 +293,7 @@ public final class Commands {
         List<String> kinds = new ArrayList<>();
         proxy(kinds, "residential", r.isResproxy(), r.resproxy().map(Commands::provider));
         proxy(kinds, "datacenter", r.isDcproxy(), r.dcproxy().map(Commands::provider));
+        proxy(kinds, "ISP", r.isIspproxy(), r.ispproxy().map(d -> provider(d.getProviderName(), d.getProvider())));
         proxy(kinds, "mobile", r.isMobproxy(), r.mobproxy().map(Commands::provider));
         proxy(kinds, "public", r.isPubproxy(), Optional.empty());
         return kinds.isEmpty() ? "&fno" : "&c" + String.join(", ", kinds);

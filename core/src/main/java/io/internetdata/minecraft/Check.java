@@ -3,6 +3,7 @@ package io.internetdata.minecraft;
 import io.internetdata.Result;
 import io.internetdata.model.CarrierDetail;
 import io.internetdata.model.ClassDetail;
+import io.internetdata.model.IspproxyDetail;
 import io.internetdata.model.ProxyDetail;
 import io.internetdata.model.SatelliteDetail;
 
@@ -45,7 +46,7 @@ public enum Check {
         }
     },
     HOSTING {
-        // A privacy relay is judged by the relay check alone, here and in PROXY: most addresses of iCloud
+        // A privacy relay is judged by the relay check alone, here and in the two for proxies: most addresses of iCloud
         // Private Relay, WARP and the company gateways are on hosting networks, and many are seen in proxy pools.
         @Override
         boolean served(Result result) {
@@ -82,6 +83,21 @@ public enum Check {
                 return Optional.of(named("mobile proxy", result.mobproxy().map(Check::provider)));
             }
             return result.isPubproxy().orElse(false) ? Optional.of("public proxy") : Optional.empty();
+        }
+    },
+    ISPPROXY {
+        // A check of its own, so a server can go easier on it than on PROXY.
+        @Override
+        boolean served(Result result) {
+            return result.isIspproxy().isPresent();
+        }
+
+        @Override
+        Optional<String> match(Result result) {
+            if (result.isRelay() || !result.isIspproxy().orElse(false)) {
+                return Optional.empty();
+            }
+            return Optional.of(named("ISP proxy", result.ispproxy().map(Check::provider)));
         }
     },
     RELAY {
@@ -176,6 +192,10 @@ public enum Check {
     }
 
     private static String provider(ProxyDetail detail) {
+        return preferred(detail.getProviderName(), detail.getProvider());
+    }
+
+    private static String provider(IspproxyDetail detail) {
         return preferred(detail.getProviderName(), detail.getProvider());
     }
 

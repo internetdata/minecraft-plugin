@@ -29,7 +29,7 @@ class GuardTest {
     private static final String HOSTING_IP = "146.70.116.130";
     private static final UUID PLAYER = UUID.fromString("069a79f4-44e9-4726-a5be-fca90e38aaf5");
     private static final String NOTHING = "checks: {vpn: allow, tor: allow, hosting: allow, proxy: allow, "
-            + "relay: allow, carrier: allow, satellite: allow, anycast: allow}\n";
+            + "ispproxy: allow, relay: allow, carrier: allow, satellite: allow, anycast: allow}\n";
 
     @TempDir
     Path dir;
@@ -74,19 +74,20 @@ class GuardTest {
     void aCheckThePlanDoesNotAnswerIsReportedAndNeverMatches() throws Exception {
         api.answer("/" + TOR_IP, Answers.keyless(TOR_IP));
         assertEquals(Action.ALLOW, check(guard("", ""), TOR_IP).action());
-        assertEquals(5, warnings.size(), warnings.toString());
+        assertEquals(6, warnings.size(), warnings.toString());
         assertTrue(warnings.get(0).startsWith("checks.vpn is block, but it needs a paid plan (run"), warnings.get(0));
         assertTrue(warnings.get(1).startsWith("checks.hosting is block, but it needs a paid plan (run"), warnings.get(1));
         String above = ", but it needs a paid plan that includes it (run /inetd login";
         assertTrue(warnings.get(2).startsWith("checks.proxy is block" + above), warnings.get(2));
-        assertTrue(warnings.get(3).startsWith("checks.carrier is alert" + above), warnings.get(3));
-        assertTrue(warnings.get(4).startsWith("checks.satellite is alert" + above), warnings.get(4));
+        assertTrue(warnings.get(3).startsWith("checks.ispproxy is alert" + above), warnings.get(3));
+        assertTrue(warnings.get(4).startsWith("checks.carrier is alert" + above), warnings.get(4));
+        assertTrue(warnings.get(5).startsWith("checks.satellite is alert" + above), warnings.get(5));
     }
 
     @Test
     void anAnswerWithNoKeyNeverHasHostingToMatch() throws Exception {
         api.answer("/" + HOSTING_IP, Answers.keylessAt(HOSTING_IP, Answers.LOCATION_AT, Answers.ASN_M247));
-        Verdict verdict = check(guard("checks: {vpn: allow, proxy: allow, hosting: alert, carrier: allow, "
+        Verdict verdict = check(guard("checks: {vpn: allow, proxy: allow, ispproxy: allow, hosting: alert, carrier: allow, "
                 + "satellite: allow}", ""), HOSTING_IP);
         assertEquals(Action.ALLOW, verdict.action());
         assertEquals(List.of("checks.hosting is alert, but it needs a paid plan "
@@ -97,7 +98,7 @@ class GuardTest {
     void aNetworkTypeOnAnAnswerWithNoHostingFlagIsNotTakenForHosting() throws Exception {
         api.answer("/" + HOSTING_IP,
                 Answers.keylessWithAsType(HOSTING_IP, Answers.LOCATION_AT, Answers.ASN_M247));
-        Verdict verdict = check(guard("checks: {vpn: allow, proxy: allow, hosting: block, carrier: allow, "
+        Verdict verdict = check(guard("checks: {vpn: allow, proxy: allow, ispproxy: allow, hosting: block, carrier: allow, "
                 + "satellite: allow}", ""), HOSTING_IP);
         assertEquals(Action.ALLOW, verdict.action());
         assertEquals(1, warnings.size(), warnings.toString());
@@ -161,6 +162,22 @@ class GuardTest {
     }
 
     @Test
+    void anIspProxyIsACheckOfItsOwnAndSparesARelay() throws Exception {
+        String key = "api-key: \"id_test_0123456789abcdef\"\n";
+        String ip = "45.86.200.1";
+        String detail = "{\"provider\":\"webshare\",\"provider_name\":\"Webshare\",\"confidence\":\"high\"}";
+        api.answer("/" + ip, Answers.paidClean(ip, Answers.LOCATION_AT, Answers.ASN_ISP, "ispproxy", detail));
+        Verdict verdict = check(guard(key, ""), ip);
+        assertEquals(Action.ALERT, verdict.action());
+        assertEquals("ISP proxy (Webshare)", verdict.reason());
+        assertEquals(Action.BLOCK, check(guard(key + "checks: {ispproxy: block}", ""), ip).action());
+        String relay = "104.28.60.2";
+        api.answer("/" + relay, Answers.paidClean(relay, Answers.LOCATION_AT, Answers.ASN_CLOUDFLARE,
+                "ispproxy", detail, "relay", "{\"provider\":\"apple\"}"));
+        assertEquals(Action.ALERT, check(guard(key + "checks: {ispproxy: block}", ""), relay).action());
+    }
+
+    @Test
     void aKeyFromTheEnvironmentIsNotToldToSignIn() throws Exception {
         String ip = "177.0.0.9";
         api.answer("/" + ip, Answers.keyless(ip));
@@ -178,7 +195,7 @@ class GuardTest {
     void theFreeAnswersOwnFlagsAlertStaffByDefault() throws Exception {
         String ip = "98.97.1.2";
         api.answer("/" + ip, Answers.keylessAt(ip, Answers.LOCATION_BR, Answers.ASN_STARLINK, "relay", "anycast"));
-        Verdict verdict = check(guard("checks: {vpn: allow, proxy: allow}", ""), ip);
+        Verdict verdict = check(guard("checks: {vpn: allow, proxy: allow, ispproxy: allow}", ""), ip);
         assertEquals(Action.ALERT, verdict.action());
         assertEquals(List.of("privacy relay (iCloud Private Relay)", "anycast (SpaceX Services, Inc.)"),
                 verdict.reasons());

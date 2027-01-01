@@ -6,7 +6,7 @@
 
     <groupId>io.internetdata</groupId>
     <artifactId>internetdata-minecraft</artifactId>
-    <version>1.1.4</version>
+    <version>1.2.0</version>
     <packaging>pom</packaging>
 
     <name>InternetData for Minecraft</name>
@@ -39,7 +39,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- The SDK's floor, and the oldest Java any supported server runs on. -->
         <maven.compiler.release>17</maven.compiler.release>
-        <internetdata.version>4.0.0</internetdata.version>
+        <internetdata.version>4.1.0</internetdata.version>
         <snakeyaml.version>2.7</snakeyaml.version>
         <!-- Each API is an OLD release, so nothing newer is called by accident: paper-api 1.20.1 is
              the first with Folia's schedulers, and velocity-api 3.4.0 the last Velocity on Java 17.

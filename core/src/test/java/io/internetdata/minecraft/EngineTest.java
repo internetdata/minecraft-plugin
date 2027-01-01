@@ -75,7 +75,7 @@ class EngineTest {
         assertTrue(Files.readString(dir.resolve("config.yml")).contains("api-key: \"\""));
         assertTrue(Files.readString(dir.resolve("bypass.txt")).startsWith("# Players and addresses"));
         assertEquals("InternetData " + engine.version() + " on Fake 1.0: vpn block, tor block, hosting block, "
-                + "proxy block, relay alert, carrier alert, satellite alert, anycast alert", platform.infos.get(0));
+                + "proxy block, ispproxy alert, relay alert, carrier alert, satellite alert, anycast alert", platform.infos.get(0));
         assertTrue(platform.infos.stream().anyMatch(i -> i.startsWith("No API key, so VPNs, proxies, hosting networks")),
                 platform.infos.toString());
         assertEquals(List.of(), platform.warnings);

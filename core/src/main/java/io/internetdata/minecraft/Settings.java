@@ -107,8 +107,8 @@ final class Settings {
         Map<String, Object> userChecks = read.section("checks");
         for (String key : userChecks.keySet()) {
             if (Check.of(key) == null) {
-                problems.add("checks." + key + " is not a check; they are vpn, tor, hosting, proxy, relay, "
-                        + "carrier, satellite and anycast");
+                problems.add("checks." + key + " is not a check; they are vpn, tor, hosting, proxy, ispproxy, "
+                        + "relay, carrier, satellite and anycast");
             }
         }
         Map<String, Object> defaultChecks = Read.map(defaults.get("checks"));

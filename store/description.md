@@ -15,7 +15,7 @@
 
 ## 🔧 You decide what happens
 
-- Block, alert your staff or allow, separately for VPNs, Tor, hosting networks, proxies, privacy relays, mobile networks, satellites and anycast
+- Block, alert your staff or allow, separately for VPNs, Tor, hosting networks, proxies, ISP proxies, privacy relays, mobile networks, satellites and anycast
 - Rules on any field of the answer, like one network or one country
 - Your own kick and alert messages, with color codes
 - A bypass list for players, addresses and ranges

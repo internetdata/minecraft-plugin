@@ -63,7 +63,7 @@ class SettingsTest {
         assertTrue(settings.message("kick").contains("{reason}"));
         assertEquals(List.of(
                 "'chekcs' is not a setting",
-                "checks.socks is not a check; they are vpn, tor, hosting, proxy, relay, carrier, satellite and anycast",
+                "checks.socks is not a check; they are vpn, tor, hosting, proxy, ispproxy, relay, carrier, satellite and anycast",
                 "checks.vpn is 'blok', not block, alert or allow",
                 "messages.motd is not a message",
                 "messages.kick must be text in quotes",
