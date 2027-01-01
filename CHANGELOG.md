@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.4 - 2027-01-01
+
+### Fixes
+
+- Let in a public proxy on a mobile carrier's IP address by default, as a residential or mobile proxy there already was. Thousands of phones share the address, and one in nine public proxies is on one. `proxy` on `block` alerts staff instead. To keep blocking them, set `block-phone-proxies: true` ([`d0f0ee3`](https://github.com/internetdata/minecraft-plugin/commit/d0f0ee3487f63bcac916fc18506ca606c7ac4184))
+
 ## 1.1.3 - 2026-12-29
 
 ### Fixes
