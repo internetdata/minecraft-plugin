@@ -2,7 +2,11 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
-## 1.1.4 - 2027-01-01
+## 1.2.0 - 2027-01-01
+
+### Features
+
+- Add the `ispproxy` check, for proxy servers in a datacenter on addresses an internet provider registers or announces. It alerts staff unless you set `block` or `allow`, and needs a paid plan that includes it ([`490f9b0`](https://github.com/internetdata/minecraft-plugin/commit/490f9b02cafdb2406e59f2d96d3aae8eff9d0400))
 
 ### Fixes
 
