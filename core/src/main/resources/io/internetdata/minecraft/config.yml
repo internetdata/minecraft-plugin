@@ -23,8 +23,9 @@ checks:
   hosting: block
   # Residential, datacenter, mobile and public proxies. Needs a paid plan.
   proxy: block
-  # Proxy servers in a datacenter, on addresses an internet provider registers or announces. Needs a
-  # paid plan.
+  # ISP proxies: servers in a datacenter, on addresses an internet provider registers or announces.
+  # Many are on a hosting network or sold as datacenter proxies too, and the strictest check an address
+  # matches counts. Needs a paid plan.
   ispproxy: alert
   # Privacy relays and company web gateways, like iCloud Private Relay.
   relay: alert

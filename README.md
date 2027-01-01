@@ -39,7 +39,9 @@ It runs on Java 17 or newer: Paper, Spigot, Purpur, Folia and other Bukkit serve
 
 A paid plan names the VPN, hosting or proxy provider in your messages. A privacy relay is judged by `relay` alone, even where it runs on a hosting network or is also seen in a proxy pool, so iCloud Private Relay and WARP users are flagged to staff rather than refused. A check your plan doesn't answer is skipped, and the console says so once. The [pricing page](https://internetdata.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=minecraft-plugin) says what each plan answers.
 
-On a mobile network, `proxy` on `block` only alerts for a residential, mobile or public proxy. A carrier puts thousands of phones behind one address, and one of them running a proxy app, or a public proxy, marks it for everyone, so blocking it would turn away players on their own phone's connection. If most of your trouble comes from such proxies, set `block-phone-proxies: true`. Datacenter proxies are servers, so they stay blocked there, and `ispproxy` does what you set.
+On a mobile network, `proxy` on `block` only alerts for a residential, mobile or public proxy. A carrier puts thousands of phones behind one address, and one of them running a proxy app, or a public proxy, marks it for everyone, so blocking it would turn away players on their own phone's connection. If most of your trouble comes from such proxies, set `block-phone-proxies: true`. Datacenter proxies are servers, so they stay blocked there.
+
+When an address matches several checks, the strictest counts. Many ISP proxies are on a hosting network or sold as datacenter proxies too, so with `hosting` and `proxy` on `block` those are refused whatever `ispproxy` says.
 
 Countries need no key. List the two-letter codes to refuse in `countries.block`, or the only ones to let in in `countries.allow`:
 
